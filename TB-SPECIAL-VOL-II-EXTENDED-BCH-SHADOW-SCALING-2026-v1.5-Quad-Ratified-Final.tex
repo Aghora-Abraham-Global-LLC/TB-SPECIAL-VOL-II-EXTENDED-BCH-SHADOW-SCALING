@@ -1,0 +1,1445 @@
+% !TeX TS-program = pdflatex
+% !TeX encoding = UTF-8
+\documentclass[11pt,a4paper,reqno]{article}
+
+% ============================================================================
+% ARCHIVAL PACKAGES & TYPOGRAPHIC ARCHITECTURE (ZERO-WARNING STANDARD)
+% ============================================================================
+\usepackage{iftex}
+\ifPDFTeX
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage{amsmath,amssymb,amsfonts,amsthm,mathtools}
+\usepackage{mathrsfs}
+\usepackage{geometry}
+\geometry{margin=0.82in, top=0.92in, bottom=0.92in, headheight=16.0pt, headsep=20.0pt}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{microtype}
+\usepackage{cite}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{listings}
+\usepackage{xurl}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+
+\setlength{\emergencystretch}{30em}
+\tolerance=2000
+\raggedbottom
+\sloppy
+\hfuzz=1pt
+\vfuzz=1pt
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!75!black,
+  citecolor=red!75!black,
+  urlcolor=teal!70!black,
+  pdftitle={Extended Phase-Space BCH Shadow Hamiltonians and Step-Collapse Scaling (v1.5-Quad-Ratified-Final)},
+  pdfauthor={Arya Arunachala Ananda Ghulam-e-Shah-e-Unmani}
+}
+
+\pdfstringdefDisableCommands{%
+  \def\texttt#1{#1}%
+  \def\mathrm#1{#1}%
+  \def\mathcal#1{#1}%
+  \def\mathbb#1{#1}%
+  \def\textsc#1{#1}%
+  \def\normalfont#1{#1}%
+  \def\mathbf#1{#1}%
+  \def\boldsymbol#1{#1}%
+  \def\mathit#1{#1}%
+  \def\textbf#1{#1}%
+  \def\emph#1{#1}%
+  \def\nolinkurl#1{#1}%
+  \def\D{D106}%
+  \def\R{R}%
+  \def\Q{Q}%
+  \def\diff{d}%
+}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+\protected\def\R{\mathbb{R}}
+\protected\def\Q{\mathbb{Q}}
+\protected\def\D{\mathbb{D}_{106}}
+\providecommand{\diff}{\mathrm{d}}
+
+\makeatletter
+\providecommand*{\toclevel@lstlisting}{0}
+\makeatother
+
+\definecolor{codebg}{rgb}{0.96,0.97,0.98}
+\definecolor{codeframe}{rgb}{0.82,0.85,0.88}
+\definecolor{codekw}{rgb}{0.0,0.25,0.55}
+\definecolor{codecmt}{rgb}{0.25,0.50,0.35}
+\lstdefinestyle{tribodykernel}{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeframe},
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  keywordstyle=\color{codekw}\bfseries,
+  commentstyle=\color{codecmt}\itshape,
+  breaklines=true,
+  breakatwhitespace=false,
+  captionpos=b,
+  numbers=none,
+  tabsize=2,
+  showstringspaces=false
+}
+
+\title{\textbf{\Large Extended Phase-Space BCH Shadow Hamiltonians}\\\textbf{\Large and Step-Collapse Scaling}\\[1.0ex]
+\large TriBody Celestial Mechanics Special Series --- Volume~II\\
+\texttt{v1.5-Quad-Ratified-Final}, Reserved Preprint DOI: \nolinkurl{10.5281/zenodo.24913121}}
+
+\author{Arya Arunachala Ananda Ghulam-e-Shah-e-Unmani\\[0.5ex]
+\small BhutaDamaraSena R\&D Labs, Aghora Abraham Global LLC, Albuquerque, NM, USA\\
+\small TriBody Workstation Relativistic Mechanics Directorate (\url{https://tribody.bhutadamarasena.com/})\\
+\small Dilaton Studio Theoretical Field \& Computational Physics Core\\
+\small (\url{https://dilatonstudio.bhutadamarasena.com/})\\
+\small Relativistic PNT Engine Lead Operational Directorate (\url{https://pnt.bhutadamarasena.com/})\\
+\small Nath Darsana V2.0 Audit Directorate (\url{https://nathdarsana.bhutadamarasena.com/})\\
+\small Lean Formalization Partner: Purist Lean Proof Foundry (\url{https://lean.bhutadamarasena.com/})\\
+\small Archival Portal: \url{https://research.bhutadamarasena.com/}\\
+\small Document Identifier: \texttt{TB-SPECIAL-VOL-II} \quad\textbar\quad Reserved Preprint DOI: \nolinkurl{10.5281/zenodo.24913121}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Non-separable relativistic gravitational Hamiltonians incorporating $1.5\mathrm{PN}$ Lense--Thirring spin--orbit and $2\mathrm{PN}$ spin--spin dipole couplings defeat standard explicit St\"ormer--Verlet drift--kick splitting because canonical momenta and coordinates remain mutually coupled inside post-Newtonian potentials. Building upon the fully live Zenodo triplet of Volume~I (\texttt{TB-SPECIAL-VOL-I}~\cite{TBVolI2026}, LIVE Preprint DOI \nolinkurl{10.5281/zenodo.24883017}, LIVE Companion Software DOI \nolinkurl{10.5281/zenodo.24912920}, and LIVE Lean~4.36.0 Archive DOI \nolinkurl{10.5281/zenodo.24915900} certifying $40/40$ \texttt{KERNEL\_ONLY} theorems in a $602/602$ Unified Foundry across $16$ live archives anchored on~\cite{QDVolVIICapstone2026}), we present the $4/4$ Quad-Ratified Final release of Volume~II (\texttt{TB-SPECIAL-VOL-II}, \texttt{v1.5-Quad-Ratified-Final}, Reserved Preprint DOI \nolinkurl{10.5281/zenodo.24913121}), uniting TriBody Workstation, Nath~Darsana~V2.0, Relativistic PNT Engine, and Dilaton Studio Core. The solver integrates a 106-bit double-double ($\D = \texttt{Float64x2}$) extended phase-space symplectic architecture pairing implicit midpoint collocation on phantom copies $(\mathbf{x},\mathbf{y})$ with exact trigonometric \texttt{sinCosDD} $\omega$-coupling rotations, a smooth log-sum-exp separation functional guarded by a $0.01$ radial floor, frozen-per-macro-step CFL-bounded adaptive coupling ($\omega \Delta t \le 1.89999$), BCH sub-stepping ($\omega \Delta t_{\mathrm{sub}} \le 0.08$), exact 106-bit Yoshida-4 weights via \texttt{DD\_CBRT2}, and calibrated Yoshida~(1990) Solution~A sixth-order weights $(w_1, w_2, w_3, w_0, w_3, w_2, w_1)$. Critically, we isolate and prove via exact 5-factor Baker--Campbell--Hausdorff (BCH) Lie-bracket expansion why transposing $(w_1, w_3)$---or selecting any of the five non-canonical permutations of $(w_1, w_2, w_3)$---satisfies the commutative power sums $\sum w_i = 1$ and $\sum w_i^3 = \sum w_i^5 = 0$ identically yet fails to annihilate nested non-commutative triple brackets $[\mathcal{L}_{\bar{H}}, [\mathcal{L}_{\bar{H}}, \mathcal{C}_3]]$ ($\Gamma_5 \in \{ -1.37248, -1.13081, -0.65510, -0.13781, +0.00208 \}$), collapsing $O(\Delta t^6)$ precision to an exact $O(\Delta t^4)$ plateau ($p = 4.0000$, $R^2 = 1.0000$). Furthermore, Dilaton Studio Core's 106-bit differential audit resolves the apparent $O(10^{-23})$ high-order saturation observed in binary64-literal runs ($2.26 \times 10^{-23}$ at $\Delta t = 0.01$; $6.00 \times 10^{-23}$ at $\Delta t = 0.005$): because $\mathrm{fl}(0.01)$ rounds above $1/100$ while $\mathrm{fl}(0.03)$ rounds below $3/100$, raw float literals break $3\lambda_{\mathrm{SS}}$ Hamiltonian--force parity in $\D$ by $+1.7347 \times 10^{-18}$. Promoting $(K_{\mathrm{fac}}, C_{03}, C_{01}) = (\frac{7}{80}, \frac{3}{100}, \frac{1}{100})$ via exact $\Q \to \D$ division eliminates this bias completely and restores unbroken $p = 5.9996$ ($R^2 = 1.000000$) scaling across all five step sizes $\Delta t \in \{0.005, 0.01, 0.02, 0.04, 0.08\}$ down to $9.09 \times 10^{-25}$ ($+8.33\;\mathrm{dec}$ over permuted Y6; $3.72 \times 10^{-21}$ at $\Delta t = 0.02$), with $p_{\mathrm{S2}} = 2.0001$, $p_{\mathrm{Y4}} = 4.0003$, $7.36 \times 10^{-33}$ rational reversibility ($5.85 \times 10^{-32}$ under 2-term $\D$ division; $7.72 \times 10^{-34}$ binary64-literal), and $0.00$ transverse manifold defect. In 50-step production comparison ($\Delta t = 0.02$, $T = 1.0$, adaptive frozen $\omega = 94.9995 \approx 95.0$, $n_{\mathrm{sub}} = 24$, $m = 4$), $\D$ Yoshida-4 bounds binary $1.5\mathrm{PN}+2\mathrm{PN}$ drift at $1.01 \times 10^{-18}$, outperforming IEEE-754 \texttt{Float64} explicit Tao Yoshida-4 by $+14.45\;\mathrm{dec}$ ($2.83 \times 10^{-4}$) and $+15.82\;\mathrm{dec}$ ($6.77 \times 10^{-3}$). Dual PNT/Dilaton audits further certify exact SI Darboux equivalence, $N=3$ unequal-mass linear momentum conservation ($\dot{\mathbf{P}} = \mathbf{0}$, $\|\Delta\mathbf{P}\|_2 = 0.00$), and suppression of coordinate-time redshift bias to $3.67 \times 10^{-29}$ ($1\;\mathrm{AU}$) and $1.86 \times 10^{-22}$ ($\Phi/c^2 = 0.05$; $5.74 \times 10^{-31}$ / $2.91 \times 10^{-24}$ at $\Delta t = 0.01$, $>5.1\;\mathrm{dec}$ below the $3.842 \times 10^{-19}$ $^{87}\mathrm{Sr}$ floor). All eight gates (\nolinkurl{IVV-TB2-01..06}, \nolinkurl{IVV-PNT-TB2-01..02}), Nath~Darsana findings (\nolinkurl{TB2-AUD-01..09}), PNT findings (\nolinkurl{PNT-AUD-01..04}), Dilaton findings (\nolinkurl{DIL-TB2-AUD-01..06}), and $10/10$ Appendix~\ref{app:python-repro} checks pass under all four Quad-Directorate seals (\texttt{SEAL\_DILATON\_STUDIO\_2026\_TB\_SPECIAL\_VOL2\_CLEARED}), clearing immediate Zenodo Preprint deposit under \nolinkurl{10.5281/zenodo.24913121}.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+% ============================================================================
+\section{Non-Separable Spin--Orbit Gravity and Extended Phase Space}
+% ============================================================================
+
+Working in geometric units ($G = 1$) with scaled dimensionless effective post-Newtonian couplings $\lambda_{\mathrm{SO}} = 1/20$ and $\lambda_{\mathrm{SS}} = 1/100$ and constant spin vectors $\mathbf{S}_i \in \R^3$, let $(\mathbf{q}_i, \mathbf{p}_i, \mathbf{S}_i)_{i=1}^N$ denote canonical positions, conjugate linear momenta $\mathbf{p}_i \in \R^3$, and kinetic momentum-to-mass shorthand $\mathbf{v}_i \coloneqq \mathbf{p}_i / m_i$ for a relativistic gravitational few-body system~\cite{RelativisticThreeBody2026,FiniteDimV102026}. Note that in the presence of spin--orbit coupling, the canonical coordinate velocity $\dot{\mathbf{q}}_i = \partial H / \partial \mathbf{p}_i$ differs from $\mathbf{v}_i = \mathbf{p}_i / m_i$ by the momentum-dependent spin--orbit shift in~\eqref{eq:dqdt_so}; dynamic spin precession ($\dot{\mathbf{S}}_i = \boldsymbol{\Omega}_i \times \mathbf{S}_i$) is explicitly held frozen in Volume~II to isolate extended phase-space BCH shadow-Hamiltonian mechanics and is staged for downstream Volumes~III--IV. Including Newtonian gravity alongside leading-order $1.5\mathrm{PN}$ spin--orbit (SO)~\eqref{eq:h_so} and $2\mathrm{PN}$ spin--spin (SS) dipole couplings~\eqref{eq:h_ss} yields the autonomous physical Hamiltonian
+\begin{equation}
+  H(\mathbf{q}, \mathbf{p})
+  = \sum_{i=1}^N \frac{\|\mathbf{p}_i\|_2^2}{2 m_i}
+  - \sum_{1 \le i < j \le N} \frac{G m_i m_j}{r_{ij}}
+  + H_{\mathrm{SO}}(\mathbf{q}, \mathbf{p})
+  + H_{\mathrm{SS}}(\mathbf{q}),
+  \label{eq:phys_ham}
+\end{equation}
+where $\mathbf{r}_{ij} = \mathbf{q}_i - \mathbf{q}_j$, $r_{ij} = \|\mathbf{r}_{ij}\|_2$, $\hat{\mathbf{n}}_{ij} = \mathbf{r}_{ij} / r_{ij}$, $\mu_{ij} = m_i m_j / (m_i + m_j)$, and the post-Newtonian spin potentials take the explicit forms
+\begin{align}
+  H_{\mathrm{SO}}(\mathbf{q}, \mathbf{p})
+  &= \sum_{i < j} \frac{1}{r_{ij}^3}\,
+  \mathbf{K}_{ij} \cdot \bigl(\mathbf{r}_{ij} \times (\mathbf{v}_i - \mathbf{v}_j)\bigr),
+  \qquad
+  \mathbf{K}_{ij}
+  = \frac{\mu_{ij}}{20}
+  \biggl[
+    \Bigl(2 + \frac{3 m_j}{2 m_i}\Bigr)\mathbf{S}_i
+    + \Bigl(2 + \frac{3 m_i}{2 m_j}\Bigr)\mathbf{S}_j
+  \biggr],
+  \label{eq:h_so} \\
+  H_{\mathrm{SS}}(\mathbf{q})
+  &= \frac{1}{100} \sum_{i < j} \frac{1}{r_{ij}^3}
+  \Bigl[
+    3 (\mathbf{S}_i \cdot \hat{\mathbf{n}}_{ij})(\mathbf{S}_j \cdot \hat{\mathbf{n}}_{ij})
+    - \mathbf{S}_i \cdot \mathbf{S}_j
+  \Bigr].
+  \label{eq:h_ss}
+\end{align}
+
+\subsection{Non-Separable Canonical Vector Field and Momentum Invariance in \texorpdfstring{$\D$}{D106}}
+
+Because $H_{\mathrm{SO}}$ in~\eqref{eq:h_so} depends simultaneously on $\mathbf{r}_{ij}$ and $\mathbf{v}_i - \mathbf{v}_j = \mathbf{p}_i/m_i - \mathbf{p}_j/m_j$, the mixed Hessian satisfies $\partial^2 H / (\partial \mathbf{q}\,\partial \mathbf{p}) \neq \mathbf{0}$. Consequently, conventional drift--kick splitting fails to integrate Hamiltonian sub-flows explicitly. Evaluating the exact canonical derivatives $\dot{\mathbf{q}}_i = \partial H / \partial \mathbf{p}_i$ and $\dot{\mathbf{p}}_i = -\partial H / \partial \mathbf{q}_i$ over the $106$-bit Knuth--Dekker~\cite{Dekker1971,Shewchuk1997} double-double ring $\D = \texttt{Float64x2}$ gives
+\begin{align}
+  \dot{\mathbf{q}}_i
+  &= \frac{\mathbf{p}_i}{m_i}
+  + \sum_{j \neq i} \frac{\mathbf{K}_{ij} \times \mathbf{r}_{ij}}{m_i r_{ij}^3},
+  \label{eq:dqdt_so} \\
+  \dot{\mathbf{p}}_i
+  &= \sum_{j \neq i} \biggl[
+    -\frac{G m_i m_j}{r_{ij}^3}\,\mathbf{r}_{ij}
+    - \frac{\mathbf{v}_{ij} \times \mathbf{K}_{ij}}{r_{ij}^3}
+    + \frac{3\bigl(\mathbf{K}_{ij}\cdot(\mathbf{r}_{ij}\times\mathbf{v}_{ij})\bigr)}{r_{ij}^5}\,\mathbf{r}_{ij}
+    + \mathbf{F}_{ij}^{\mathrm{SS}}
+  \biggr],
+  \label{eq:dpdt_so}
+\end{align}
+with signed spin--spin force $\mathbf{F}_{ij}^{\mathrm{SS}} = \frac{3}{100 r_{ij}^5}\bigl[(5 (\mathbf{S}_i\cdot\hat{\mathbf{n}}_{ij})(\mathbf{S}_j\cdot\hat{\mathbf{n}}_{ij}) - \mathbf{S}_i\cdot\mathbf{S}_j)\mathbf{r}_{ij} - (\mathbf{S}_j\cdot\mathbf{r}_{ij})\mathbf{S}_i - (\mathbf{S}_i\cdot\mathbf{r}_{ij})\mathbf{S}_j\bigr]$ derived directly from~\eqref{eq:h_ss}, where $\mathbf{v}_{ij} = \mathbf{v}_i - \mathbf{v}_j = \mathbf{p}_i/m_i - \mathbf{p}_j/m_j$ and $\mathbf{K}_{ji} = \mathbf{K}_{ij}$. Notice that~\eqref{eq:dqdt_so} contains a position-dependent velocity correction $(\mathbf{K}_{ij}\times\mathbf{r}_{ij})/(m_i r_{ij}^3)$, preventing explicit position updates from depending solely on momentum.
+
+\begin{remark}[Inhomogeneous-Mass Third-Law Antisymmetry vs.\ Spin Torque (\nolinkurl{DIL-TB2-AUD-03})]
+Even for arbitrary unequal masses $m_i \neq m_j$ and $N \ge 3$ bodies, substituting $(i \leftrightarrow j)$ into~\eqref{eq:dpdt_so} reverses $\mathbf{r}_{ij} \mapsto -\mathbf{r}_{ij}$ and $\mathbf{v}_{ij} \mapsto -\mathbf{v}_{ij}$ while leaving $\mathbf{K}_{ji} = \mathbf{K}_{ij}$ and $(\mathbf{r}_{ij}\times\mathbf{v}_{ij})$ invariant; hence every Newtonian, SO, and SS pairwise force obeys $\mathbf{F}_{ji} = -\mathbf{F}_{ij}$ identically, guaranteeing exact total linear momentum conservation $\dot{\mathbf{P}} = \sum_{i=1}^N \dot{\mathbf{p}}_i \equiv \mathbf{0}$ (verified by Dilaton finite-difference gradient and $N=3$ multi-mass checks to $2.78 \times 10^{-17}$ in double precision and $0.00 \times 10^0$ over $50$ $\D$ steps in Check~9). By contrast, because $\mathbf{S}_i$ are fixed background vectors breaking rotational symmetry of $H$, orbital angular momentum $\mathbf{L}_{\mathrm{orb}} = \sum_i \mathbf{q}_i \times \mathbf{p}_i$ experiences physical spin--orbit/spin--spin torque $\dot{\mathbf{L}}_{\mathrm{orb}} \neq \mathbf{0}$ (measured physically as $8.891 \times 10^{-4}$ along Check~9's $T=1.0$ trajectory in \nolinkurl{PNT-AUD-04}). Additionally, consistent $\D$ canonical evaluation requires exact $\Q \to \D$ rational promotion of both $\lambda_{\mathrm{SS}} = \texttt{dd\_div}(1,100)$ in~\eqref{eq:h_ss} and $3\lambda_{\mathrm{SS}} = \texttt{dd\_div}(3,100)$ in~\eqref{eq:dpdt_so}: binary64 literals yield $3\,\mathrm{fl}(0.01) - \mathrm{fl}(0.03) = +1.7347 \times 10^{-18}$ in $\D$, creating an artificial $O(10^{-23})$ energy--force mismatch plateau (\nolinkurl{DIL-TB2-AUD-01}).
+\label{rem:momentum_and_rational}
+\end{remark}
+
+\subsection{Tao's Extended Phase-Space Embedding and Smooth Coupling}
+
+Following Tao~(2016)~\cite{Tao2016}, we embed the physical state $(\mathbf{q},\mathbf{p}) \in T^*\R^{3N}$ together with phantom coordinates $(\mathbf{x},\mathbf{y}) \in T^*\R^{3N}$ inside the $6N$-pair symplectic manifold $(T^*\R^{6N}, \bar{\Omega})$ equipped with canonical two-form $\bar{\Omega} = \sum_{i=1}^N (\diff\mathbf{q}_i \wedge \diff\mathbf{p}_i + \diff\mathbf{x}_i \wedge \diff\mathbf{y}_i)$, and construct the symmetric three-part extended Hamiltonian
+\begin{equation}
+  \bar{H}(\mathbf{q},\mathbf{p},\mathbf{x},\mathbf{y})
+  = H_1(\mathbf{q},\mathbf{y}) + H_2(\mathbf{x},\mathbf{p})
+  + \omega H_C(\mathbf{q},\mathbf{p},\mathbf{x},\mathbf{y}),
+  \label{eq:tao_augmented}
+\end{equation}
+where $H_1 \equiv H_2 \equiv H$~\eqref{eq:phys_ham} evaluate the exact physical Hamiltonian on cross-coupled pairs $(\mathbf{q},\mathbf{y})$ and $(\mathbf{x},\mathbf{p})$, and the quadratic harmonic restraint potential
+\begin{equation}
+  H_C(\mathbf{q},\mathbf{p},\mathbf{x},\mathbf{y})
+  = \frac{1}{2}\Bigl(\|\mathbf{q}-\mathbf{x}\|_2^2 + \|\mathbf{p}-\mathbf{y}\|_2^2\Bigr)
+  \label{eq:tao_hc}
+\end{equation}
+binds phantom trajectories to the diagonal physical manifold $\mathcal{M}_{\mathrm{diag}} = \{(\mathbf{q},\mathbf{p},\mathbf{x},\mathbf{y}) : \mathbf{q}=\mathbf{x},\;\mathbf{p}=\mathbf{y}\}$ with coupling frequency $\omega > 0$. On $\mathcal{M}_{\mathrm{diag}}$, $H_C \equiv 0$ and $\bar{H}|_{\mathcal{M}_{\mathrm{diag}}} \equiv 2H$, so relative extended drift $|\Delta\bar{H}/\bar{H}_0|$ and relative physical energy drift $|\Delta H/H_0|$ coincide identically.
+
+\begin{remark}[Dimensional SI Darboux Equivalence for PNT Operational Ephemerides]
+In dimensional SI operational navigation coordinates $(\mathbf{q}_i^{\mathrm{SI}}, \mathbf{p}_i^{\mathrm{SI}})$ measured in $[\mathrm{m}]$ and $[\mathrm{kg\cdot m/s}]$, forming~\eqref{eq:tao_hc} directly on raw $(\mathbf{q}^{\mathrm{SI}}, \mathbf{p}^{\mathrm{SI}})$ mixes physical units. Applying the exact Darboux canonical rescaling $\tilde{\mathbf{q}}_i = \sqrt{m_i \omega}\,\mathbf{q}_i^{\mathrm{SI}}$ and $\tilde{\mathbf{p}}_i = \mathbf{p}_i^{\mathrm{SI}}/\sqrt{m_i \omega}$ satisfies $\diff\tilde{\mathbf{q}}_i \wedge \diff\tilde{\mathbf{p}}_i = \diff\mathbf{q}_i^{\mathrm{SI}} \wedge \diff\mathbf{p}_i^{\mathrm{SI}}$ identically (even for heterogeneous masses $m_1 \neq m_2$) and maps $\omega H_C^{\mathrm{SI}} = \frac{1}{2}\sum_{i=1}^N \bigl(m_i \omega^2 \|\mathbf{q}_i^{\mathrm{SI}}-\mathbf{x}_i^{\mathrm{SI}}\|_2^2 + m_i^{-1}\|\mathbf{p}_i^{\mathrm{SI}}-\mathbf{y}_i^{\mathrm{SI}}\|_2^2\bigr)$ directly onto~\eqref{eq:tao_hc} with uniform harmonic rotation angle $\theta = 2\omega h$ across all bodies (PNT finding \nolinkurl{PNT-AUD-02}).
+\label{rem:si_darboux}
+\end{remark}
+
+To accommodate close periapsis passages without non-smooth switching artifacts, the minimum inter-body distance $r_{\min} = \min_{i<j} r_{ij}$ across $M = N(N-1)/2$ pairs is regularized via a $C^\infty$ log-sum-exp soft-minimum functional guarded by a $0.01$ radial floor ($\beta = 1.5$):
+\begin{equation}
+  \mathcal{R}_\beta(\mathbf{q})
+  = \max\biggl(0.01,\; r_{\min} - \frac{1}{\beta}\ln\sum_{i<j}\exp\bigl(-\beta(r_{ij} - r_{\min})\bigr)\biggr),
+  \label{eq:smooth_rmin}
+\end{equation}
+where the unfloored soft minimum sits below $r_{\min}$ by at most $(\ln M)/\beta$. Notice that a state-dependent coupling $\omega(\mathbf{q})$ inside~\eqref{eq:tao_augmented} would contribute $-\nabla_{\mathbf{q}}\omega\,H_C$ terms to the canonical equations; to preserve exact symplecticity on $T^*\R^{6N}$, $\omega(\mathcal{R}_\beta, \Delta t)$ is evaluated once from the macro-step entrance state and held frozen across the entire macro-step ($\omega_0 = 100$, $\kappa = 2.5$, $r_0 = 12.0$, $\epsilon = 0.5$):
+\begin{equation}
+  \omega(\mathcal{R}_\beta, \Delta t)
+  = \min\biggl(
+    2500.0,\;
+    \frac{1.89999}{\max(10^{-5},\Delta t)},\;
+    \omega_0 \biggl[1 + \kappa \Bigl(\frac{r_0}{\mathcal{R}_\beta + \epsilon}\Bigr)^2\biggr]
+  \biggr),
+  \label{eq:adaptive_omega}
+\end{equation}
+which dynamically increases coupling strength during close encounters while strictly enforcing $\omega \Delta t \le 1.89999$ against harmonic instability (for uniform BCH asymptotic order regressions in Section~\ref{sec:step_collapse}, $\omega$ is held globally constant at $\omega = 10.0$, while the interactive default preset caps $\omega_{\mathrm{default}} = \min(25.0, \omega(\mathcal{R}_\beta, \Delta t))$ when no explicit analytical coupling override is supplied). Within the production $\D$ solver, automatic sub-stepping pairs~\eqref{eq:adaptive_omega} with
+\begin{equation}
+  n_{\mathrm{sub}}
+  = \max\Bigl(1,\; \Bigl\lceil \frac{\omega\,\Delta t}{0.08} \Bigr\rceil,\; \Bigl\lceil \frac{\Delta t}{0.0025} \Bigr\rceil\Bigr),
+  \qquad
+  \Delta t_{\mathrm{sub}} = \frac{\Delta t}{n_{\mathrm{sub}}},
+  \label{eq:bch_substep_rule}
+\end{equation}
+locking the dimensionless harmonic phase strictly inside $\omega \Delta t_{\mathrm{sub}} \le 0.08$ unless fixed sub-steps are requested explicitly for step-collapse scaling regressions.
+
+% ============================================================================
+\section{Implicit Midpoint Sub-Flows and Exact Time-Reversibility}
+% ============================================================================
+
+Evaluating the exact Hamiltonian vector field of~\eqref{eq:tao_augmented} yields three sub-flows $\phi_A^h$, $\phi_B^h$, and $\phi_C^h$ for step size $h \in \D$:
+\begin{enumerate}[label=(\roman*)]
+  \item \textbf{Cross-Pair Midpoint Flow $\phi_A^h$:} With $(\mathbf{x},\mathbf{p})$ frozen, $(\mathbf{q},\mathbf{y})$ evolve under $H_1(\mathbf{q},\mathbf{y})$ via $m$-pass fixed-point implicit midpoint collocation in $\D$:
+  \begin{equation}
+    \mathbf{q}^{(k+1)}_{\mathrm{mid}} = \mathbf{q}_0 + \frac{h}{2}\,\dot{\mathbf{q}}\bigl(\mathbf{q}^{(k)}_{\mathrm{mid}}, \mathbf{y}^{(k)}_{\mathrm{mid}}\bigr),
+    \qquad
+    \mathbf{y}^{(k+1)}_{\mathrm{mid}} = \mathbf{y}_0 + \frac{h}{2}\,\dot{\mathbf{p}}\bigl(\mathbf{q}^{(k)}_{\mathrm{mid}}, \mathbf{y}^{(k)}_{\mathrm{mid}}\bigr),
+    \label{eq:midpoint_picard}
+  \end{equation}
+  terminating at $k = m$ with $\mathbf{q}_1 = \mathbf{q}_0 + h\,\dot{\mathbf{q}}(\mathbf{q}^{(m)}_{\mathrm{mid}}, \mathbf{y}^{(m)}_{\mathrm{mid}})$ and $\mathbf{y}_1 = \mathbf{y}_0 + h\,\dot{\mathbf{p}}(\mathbf{q}^{(m)}_{\mathrm{mid}}, \mathbf{y}^{(m)}_{\mathrm{mid}})$, where $(\dot{\mathbf{q}},\dot{\mathbf{p}})$ are given by~\eqref{eq:dqdt_so}--\eqref{eq:dpdt_so}.
+  \item \textbf{Dual Midpoint Flow $\phi_B^h$:} With $(\mathbf{q},\mathbf{y})$ frozen, $(\mathbf{x},\mathbf{p})$ evolve symmetrically under $H_2(\mathbf{x},\mathbf{p})$ by the identical $m$-iteration implicit midpoint scheme~\eqref{eq:midpoint_picard}.
+  \item \textbf{Exact Trigonometric $\omega$-Rotation $\phi_C^h$:} Under $\omega H_C$~\eqref{eq:tao_hc}, center-of-mass coordinates $\mathbf{c}_q = \frac{1}{2}(\mathbf{q}+\mathbf{x})$ and $\mathbf{c}_p = \frac{1}{2}(\mathbf{p}+\mathbf{y})$ remain invariant, while difference vectors $(\delta\mathbf{q}, \delta\mathbf{p}) = (\mathbf{q}-\mathbf{x}, \mathbf{p}-\mathbf{y})$ satisfy $\delta\dot{\mathbf{q}} = 2\omega\,\delta\mathbf{p}$ and $\delta\dot{\mathbf{p}} = -2\omega\,\delta\mathbf{q}$, propagating analytically over $\theta = 2\omega h$ via the 106-bit trigonometric kernel \texttt{sinCosDD} established in Volume~I~\cite{TBVolI2026} (whose unitarity error $|\sin^2\theta + \cos^2\theta - 1| \le 1.85 \times 10^{-32}$ holds across $\theta \in [0.04, 100.0]\;\mathrm{rad}$):
+  \begin{equation}
+    \begin{pmatrix} \delta\mathbf{q}(h) \\ \delta\mathbf{p}(h) \end{pmatrix}
+    = \begin{pmatrix} \cos(2\omega h) & \sin(2\omega h) \\ -\sin(2\omega h) & \cos(2\omega h) \end{pmatrix}
+    \begin{pmatrix} \delta\mathbf{q}(0) \\ \delta\mathbf{p}(0) \end{pmatrix},
+    \quad
+    \begin{cases}
+      \mathbf{q}(h) = \mathbf{c}_q + \frac{1}{2}\delta\mathbf{q}(h),\\
+      \mathbf{x}(h) = \mathbf{c}_q - \frac{1}{2}\delta\mathbf{q}(h),\\
+      \mathbf{p}(h) = \mathbf{c}_p + \frac{1}{2}\delta\mathbf{p}(h),\\
+      \mathbf{y}(h) = \mathbf{c}_p - \frac{1}{2}\delta\mathbf{p}(h).
+    \end{cases}
+    \label{eq:tao_omega_rotation}
+  \end{equation}
+\end{enumerate}
+
+The elementary symmetric Strang-2 building block is then defined on $T^*\R^{6N}$ by~\cite{Strang1968,Tao2016}
+\begin{equation}
+  S_2(\Delta t)
+  = \phi_A^{\Delta t/2} \circ \phi_B^{\Delta t/2} \circ \phi_C^{\Delta t} \circ \phi_B^{\Delta t/2} \circ \phi_A^{\Delta t/2}.
+  \label{eq:strang2}
+\end{equation}
+
+\begin{proposition}[Symplectic Reversibility and Diagonal Manifold Parity]
+Let $H_1 = H_2 = H$ and assume $|h|L < 2$ away from collision ($r_{ij} > 0$), where $L$ denotes the local Lipschitz constant of the smooth vector field~\eqref{eq:dqdt_so}--\eqref{eq:dpdt_so} on the collocation ball, so that Banach contraction drives Picard iteration~\eqref{eq:midpoint_picard} to the unique implicit midpoint fixed point $(\mathbf{q}_{\mathrm{mid}}, \mathbf{y}_{\mathrm{mid}}) = (\frac{1}{2}(\mathbf{q}_0+\mathbf{q}_1), \frac{1}{2}(\mathbf{y}_0+\mathbf{y}_1))$ up to $\D$ rounding ($m = 12$ passes). Then:
+\begin{enumerate}[label=(\alph*)]
+  \item Every sub-flow satisfies $\phi_X^{-h} \circ \phi_X^h = \mathrm{id}$ ($X \in \{A,B,C\}$), and every palindromic composition $S(\Delta t) = \prod_{k=1}^s S_2(w_k \Delta t)$ with $w_{s+1-k} = w_k$ obeys $S(-\Delta t) \circ S(\Delta t) = \mathrm{id}$ up to the $\D$ floor ($7.36 \times 10^{-33}$ under 3-term rational $\Q \to \D$ division in Appendix~\ref{app:python-repro}; $5.85 \times 10^{-32}$ under 2-term Karp--Markstein division in the live $\D$ solver; $7.72 \times 10^{-34}$ with binary64-literal parameters).
+  \item Center-of-mass coordinates $(\mathbf{c}_q,\mathbf{c}_p)$ and squared transverse norm $\|\mathbf{q}-\mathbf{x}\|_2^2 + \|\mathbf{p}-\mathbf{y}\|_2^2$ are exact invariants of $\phi_C^h$.
+  \item For \emph{every} finite Picard pass count $m \ge 1$ (without waiting for fixed-point convergence), any state initialized on $\mathcal{M}_{\mathrm{diag}}$ ($\mathbf{q}_0 = \mathbf{x}_0$, $\mathbf{p}_0 = \mathbf{y}_0$) executes bit-for-bit identical $m$-step collocation updates under $\phi_A^{h/2}$ and $\phi_B^{h/2}$ ($H_1 = H_2$), remaining on $\mathcal{M}_{\mathrm{diag}}$ identically after $\phi_B^{h/2} \circ \phi_A^{h/2}$ and throughout all higher-order Yoshida compositions with zero transverse manifold defect $\|\mathbf{q}-\mathbf{x}\|_2 + \|\mathbf{p}-\mathbf{y}\|_2 = 0.00$.
+\end{enumerate}
+\label{prop:reversibility_manifold}
+\end{proposition}
+
+\begin{proof}
+For (a), away from $r_{ij} = 0$, the Picard operator $\mathcal{T}_h(\mathbf{z}_{\mathrm{mid}}) = \mathbf{z}_0 + \frac{h}{2}\mathbf{f}(\mathbf{z}_{\mathrm{mid}})$ has contraction factor $|h|L/2 < 1$, guaranteeing unique existence of the implicit midpoint state~\cite{HairerLubichWanner2006}. Replacing $(\mathbf{q}_0, \mathbf{q}_1, h) \mapsto (\mathbf{q}_1, \mathbf{q}_0, -h)$ in the converged midpoint equation leaves $\mathbf{q}_{\mathrm{mid}} = \frac{1}{2}(\mathbf{q}_0+\mathbf{q}_1)$ invariant and flips the step sign, so $\phi_A^{-h}(\phi_A^h(\mathbf{q}_0,\mathbf{y}_0)) = (\mathbf{q}_0,\mathbf{y}_0)$; the identical involution holds for $\phi_B^h$, and $\phi_C^{-h}\circ \phi_C^h = \mathrm{id}$ follows immediately from trigonometric unitarity $\cos^2\theta + \sin^2\theta = 1$ in~\eqref{eq:tao_omega_rotation}. Inverting~\eqref{eq:strang2} gives $S_2(\Delta t)^{-1} = \phi_A^{-\Delta t/2}\circ\phi_B^{-\Delta t/2}\circ\phi_C^{-\Delta t}\circ\phi_B^{-\Delta t/2}\circ\phi_A^{-\Delta t/2} = S_2(-\Delta t)$, and palindromic symmetry $w_{s+1-k}=w_k$ yields $S(\Delta t)^{-1} = S(-\Delta t)$.
+For (b), Eq.~\eqref{eq:tao_omega_rotation} rotates $(\delta\mathbf{q}, \delta\mathbf{p})$ by an orthogonal matrix $R(2\omega h) \in SO(2)$ while adding opposite shifts $\pm\frac{1}{2}\delta\mathbf{q}(h)$ around fixed midpoints $\mathbf{c}_q,\mathbf{c}_p$.
+For (c), if $(\mathbf{q}_0, \mathbf{p}_0) = (\mathbf{x}_0, \mathbf{y}_0)$ and $\Psi_{\mathrm{mid},m}^{h/2}$ denotes the finite-$m$ Picard map~\eqref{eq:midpoint_picard} starting from $\mathbf{z}^{(0)}_{\mathrm{mid}} = \mathbf{z}_0$, then $\phi_A^{h/2}$ maps $(\mathbf{q}_0, \mathbf{y}_0) \mapsto \Psi_{\mathrm{mid},m}^{h/2}(\mathbf{q}_0, \mathbf{p}_0) =: (\mathbf{q}', \mathbf{y}')$ while keeping $(\mathbf{x},\mathbf{p}) = (\mathbf{q}_0,\mathbf{p}_0)$. Applying $\phi_B^{h/2}$ with identical functional $H_2 = H$ and identical pass count $m$ then maps $(\mathbf{x}_0, \mathbf{p}_0) \mapsto \Psi_{\mathrm{mid},m}^{h/2}(\mathbf{x}_0, \mathbf{p}_0) = (\mathbf{q}', \mathbf{y}')$, giving $\mathbf{x}' = \mathbf{q}'$ and $\mathbf{p}' = \mathbf{y}'$ bit-for-bit at every finite $m \ge 1$. Hence $\phi_C^{\Delta t}$ receives $\delta\mathbf{q} = \delta\mathbf{p} = \mathbf{0}$ and preserves $\mathcal{M}_{\mathrm{diag}}$ identically across the symmetric right half $\phi_A^{\Delta t/2}\circ \phi_B^{\Delta t/2}$.
+\end{proof}
+
+Note that in contrast to explicit asymmetric Tao splitting in standard IEEE-754 \texttt{Float64}---where position drifts under $\mathbf{p}/m$ and phantom forces inject $O(\Delta t^2)$ transverse excursions $\|\mathbf{q}-\mathbf{x}\| > 0$ at every half-step---symmetric implicit midpoint collocation on $H_1(\mathbf{q},\mathbf{y}) + H_2(\mathbf{x},\mathbf{p})$ eliminates secular diagonal separation while preserving exact symplecticity on the full doubled phase space $T^*\R^{6N}$. Table~\ref{tab:midpoint_convergence} confirms live convergence of Picard iterations $m \in \{1,2,4,8,12\}$ on a spinning binary black-hole system ($m_1 = m_2 = 1$, $\mathbf{r}_{1,2} = (\mp 1.5,0,0)$, $\mathbf{v}_{1,2} = (0,\mp 0.35,0)$, $\mathbf{S}_1 = (0.15,0.05,0.85)$, $\mathbf{S}_2 = (-0.1,0.08,0.75)$): here $m = 4$ serves as the default interactive production tolerance ($1.40 \times 10^{-14}$ energy drift), at $m = 8$ energy conservation already saturates the 6th-order $\Delta t = 0.02$ floor ($3.72 \times 10^{-21}$ rational $\Q \to \D$, vs.\ $3.66 \times 10^{-21}$ binary64-literal $\D$), and at $m = 12$ (full $\D$ BCH and reversibility verification configuration) spatial reversibility closure $\|\mathbf{q}_{\mathrm{back}} - \mathbf{q}_0\|_2$ drops by $23$--$24$ orders of magnitude from $3.24 \times 10^{-9}$ ($m = 1$) to $7.36 \times 10^{-33}$ under 3-term rational coefficients ($5.85 \times 10^{-32}$ under live 2-term $\D$ division; $7.72 \times 10^{-34}$ binary64-literal).
+
+\begin{table}[t]
+\centering
+\caption{Live $\D$ Implicit Midpoint Fixed-Point Convergence under Tao Yoshida-6 ($\omega = 10.0$).}
+\label{tab:midpoint_convergence}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{C{0.11\linewidth}Y Y C{0.21\linewidth}}
+\toprule
+Passes $m$ & Max Energy Drift ($\Delta t=0.02$; $\Q\to\D$ / F64-lit) & Reversibility $\|\mathbf{q}_{\mathrm{back}}-\mathbf{q}_0\|_2$ ($\Delta t=0.04$) & Configuration Role \\
+\midrule
+$1$ & $4.47 \times 10^{-11}$ / $4.47 \times 10^{-11}$ & $3.24 \times 10^{-9}$ & Non-converged explicit Euler \\
+$2$ & $1.56 \times 10^{-9}$ / $1.56 \times 10^{-9}$ & $8.99 \times 10^{-9}$ & Pre-asymptotic Picard pass \\
+$4$ & $1.40 \times 10^{-14}$ / $1.40 \times 10^{-14}$ & $1.73 \times 10^{-13}$ & Interactive production default \\
+$8$ & $3.72 \times 10^{-21}$ / $3.66 \times 10^{-21}$ & $7.44 \times 10^{-23}$ & Energy-saturated regime \\
+$12$ & $3.72 \times 10^{-21}$ / $3.66 \times 10^{-21}$ & $7.36 \times 10^{-33}$ ($\Q_3$) / $5.85 \times 10^{-32}$ ($\Q_2$) / $7.72 \times 10^{-34}$ & Full $\D$ BCH / rev.\ verification \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+\section{BCH Shadow Hamiltonians and Nyquist Sub-Stepping}
+% ============================================================================
+
+For each split sector $X \in \{A, B, C\}$, define the canonical Lie derivative operator $\mathcal{L}_X f \coloneqq \{f, H_X\}$ acting on observables $f \in C^\infty(T^*\R^{6N})$ so that exact sub-flows take the exponential Lie-series representation $\phi_X^h = \exp(h \mathcal{L}_X)$. By the symmetric Baker--Campbell--Hausdorff (BCH) theorem~\cite{HairerLubichWanner2006}, the Strang-2 step~\eqref{eq:strang2} satisfies $S_2(\Delta t) = \exp(\Delta t\,\widetilde{\mathcal{L}}_{\mathrm{S2}})$, where the formal modified generator expands exclusively in odd degrees of $\Delta t$:
+\begin{equation}
+  \widetilde{\mathcal{L}}_{\mathrm{S2}}
+  = \mathcal{L}_{\bar{H}} + \Delta t^2 \mathcal{C}_3 + \Delta t^4 \mathcal{C}_5 + \mathcal{O}(\Delta t^6),
+  \qquad
+  \mathcal{L}_{\bar{H}} = \mathcal{L}_A + \mathcal{L}_B + \omega \mathcal{L}_C,
+  \label{eq:bch_generator}
+\end{equation}
+corresponding to the conserved shadow Hamiltonian
+\begin{equation}
+  \widetilde{H}_{\mathrm{S2}}
+  = \bar{H} + \Delta t^2 H_3 + \Delta t^4 H_5 + \mathcal{O}(\Delta t^6).
+  \label{eq:bch_shadow}
+\end{equation}
+Expanding nested Lie brackets for the 5-factor asymmetric Strang composition $S_2(\Delta t) = e^{\frac{\Delta t}{2}\mathcal{L}_A} e^{\frac{\Delta t}{2}\mathcal{L}_B} e^{\Delta t \omega \mathcal{L}_C} e^{\frac{\Delta t}{2}\mathcal{L}_B} e^{\frac{\Delta t}{2}\mathcal{L}_A}$---applying $\log(e^{\frac{1}{2}X} e^{Y} e^{\frac{1}{2}X}) = X + Y - \frac{1}{24}[X,[X,Y]] + \frac{1}{12}[Y,[Y,X]] + \cdots$ first to the inner triple with $X = \mathcal{L}_B, Y = \omega\mathcal{L}_C$ and then to the outer triple with $X = \mathcal{L}_A, Y = \mathcal{L}_B + \omega\mathcal{L}_C$---yields the exact third-degree BCH operator $\mathcal{C}_3$ in~\eqref{eq:bch_generator}--\eqref{eq:bch_shadow} explicitly as
+\begin{equation}
+\begin{aligned}
+  \mathcal{C}_3
+  ={}&-\frac{1}{24}\Bigl(
+      [\mathcal{L}_A,[\mathcal{L}_A,\mathcal{L}_B+\omega\mathcal{L}_C]]
+      +[\mathcal{L}_B,[\mathcal{L}_B,\omega\mathcal{L}_C]]
+    \Bigr)\\
+  &+\frac{1}{12}\Bigl(
+      [\mathcal{L}_B+\omega\mathcal{L}_C,
+       [\mathcal{L}_B+\omega\mathcal{L}_C,\mathcal{L}_A]]
+      +[\omega\mathcal{L}_C,[\omega\mathcal{L}_C,\mathcal{L}_B]]
+    \Bigr).
+\end{aligned}
+  \label{eq:c3_explicit}
+\end{equation}
+All monomial coefficients in the free non-commutative associative algebra on $\{\mathcal{L}_A, \mathcal{L}_B, \mathcal{L}_C\}$ match the direct truncated series $\log\bigl(e^{\frac{1}{2}\mathcal{L}_A} e^{\frac{1}{2}\mathcal{L}_B} e^{\omega\mathcal{L}_C} e^{\frac{1}{2}\mathcal{L}_B} e^{\frac{1}{2}\mathcal{L}_A}\bigr)$ identically (verified symbolically to zero residual in Appendix~\ref{app:python-repro}).
+
+\begin{lemma}[Phase-Locked Sub-Stepping and Nyquist Resonance Threshold]
+On off-diagonal neighborhoods $\mathcal{M}_{\mathrm{diag}}^\perp = \{(\delta\mathbf{q},\delta\mathbf{p}) \neq (\mathbf{0},\mathbf{0})\}$, the sub-flow operator $\exp(\Delta t_{\mathrm{sub}} \omega \mathcal{L}_C)$ generates planar rotation through angle $\theta = 2\omega \Delta t_{\mathrm{sub}}$. Whenever $\omega \Delta t_{\mathrm{sub}}$ approaches or exceeds $\pi/2$ (Nyquist half-period $\theta \ge \pi$), off-diagonal eigenvalues cross the unit-circle fold $\exp(i\theta) = -1$ and the formal BCH series~\eqref{eq:bch_generator}--\eqref{eq:bch_shadow} loses formal BCH convergence near the Floquet/Nyquist step-size resonance $\theta = 2\omega\Delta t_{\mathrm{sub}} = \pi$ ($\omega\Delta t_{\mathrm{sub}} = \pi/2$), causing resonant shadow-Hamiltonian distortion in $[\omega\mathcal{L}_C, [\omega\mathcal{L}_C, \mathcal{L}_A + \mathcal{L}_B]]$ ($79.4\times$ spike at $\omega\Delta t_{\mathrm{sub}} = 1.50$) even though exact unitary \texttt{sinCosDD} integration keeps discrete trajectories bounded past $\pi/2$ (Table~\ref{tab:omega_resonance} at $1.85$). Restricting $\omega \Delta t_{\mathrm{sub}} \le 0.08 \ll \pi/2$ via~\eqref{eq:bch_substep_rule} bounds the rotation angle to $\theta \le 0.16\;\mathrm{rad}$ and keeps $\Delta t_{\mathrm{sub}}^2 \|\mathcal{C}_3\|$ strictly within the perturbative regime.
+\label{lem:nyquist_resonance}
+\end{lemma}
+
+\begin{proof}
+Writing $\mathbf{z}_\perp = (\delta\mathbf{q}, \delta\mathbf{p})^\top$, the exact linear action of $\omega \mathcal{L}_C$ is $J_C = 2\omega \begin{psmallmatrix} 0 & I \\ -I & 0 \end{psmallmatrix}$ with pure imaginary spectrum $\{\pm 2 i \omega\}$. A step of duration $\Delta t_{\mathrm{sub}}$ has Floquet multiplier $\exp(\pm 2 i \omega \Delta t_{\mathrm{sub}})$, which hits parametric fold reversal $\exp(\pm i\theta) = -1$ at $\omega \Delta t_{\mathrm{sub}} = \pi/2 \approx 1.5708$, where the principal matrix logarithm branch jumps and the BCH power series in $\Delta t_{\mathrm{sub}}$ loses asymptotic validity. Because $\phi_C^h$ is integrated analytically via exact $SO(2)$ rotation~\eqref{eq:tao_omega_rotation}, the discrete map remains norm-preserving and non-explosive for all $\theta$. In~\eqref{eq:c3_explicit}, terms quadratic in $\omega \mathcal{L}_C$ multiply $(\Delta t_{\mathrm{sub}})^2$ by $(2\omega)^2$, contributing $O((\omega \Delta t_{\mathrm{sub}})^2)$ relative distortion to $\bar{H}$. At $\omega \Delta t_{\mathrm{sub}} \le 0.08$, $(\omega \Delta t_{\mathrm{sub}})^2 \le 6.4 \times 10^{-3} = 4/625 \ll 1$, preserving monotonic BCH convergence.
+\end{proof}
+
+Table~\ref{tab:omega_resonance} measures this Nyquist stability transition explicitly by seeding an off-diagonal displacement $\delta \mathbf{q}_0 = (10^{-4}, 0, 0)$ on body~1 and integrating $10$ Yoshida-4 steps ($\Delta t = 0.02$, fixed $n_{\mathrm{sub}} = 1$) while varying $\omega \Delta t_{\mathrm{sub}}$. Within the BCH safety band $\omega \Delta t_{\mathrm{sub}} \le 0.08$, extended energy drift $|\Delta\bar{H}/\bar{H}_0|$ remains bounded at $2.15 \times 10^{-9}$ to $1.52 \times 10^{-8}$; crossing toward the Nyquist threshold at $\omega \Delta t_{\mathrm{sub}} = 1.50$ amplifies extended drift $79.4\times$ to $1.71 \times 10^{-7}$ before exact \texttt{sinCosDD} unitarity bounds excursions at $\omega \Delta t_{\mathrm{sub}} = 1.85$ ($7.97 \times 10^{-8}$). Figure~\ref{fig:midpoint_and_nyquist} plots both the implicit midpoint saturation curve and this Nyquist resonance peak.
+
+\begin{table}[t]
+\centering
+\caption{Off-Diagonal Extended Hamiltonian $\bar{H}$ Drift Across $\omega \Delta t_{\mathrm{sub}}$ ($\delta q_0 = 10^{-4}$, Yoshida-4, $\Delta t = 0.02$).}
+\label{tab:omega_resonance}
+{\footnotesize\setlength{\tabcolsep}{5pt}
+\begin{tabular}{cccc}
+\toprule
+$\omega \Delta t_{\mathrm{sub}}$ & Coupling $\omega$ & Max $|\Delta\bar{H}/\bar{H}_0|$ & Stability Classification \\
+\midrule
+$0.02$ & $1.0$ & $2.15 \times 10^{-9}$ & Deep BCH perturbative regime ($\omega\Delta t_{\mathrm{sub}} \le 0.08$) \\
+$0.05$ & $2.5$ & $1.02 \times 10^{-8}$ & Nominal BCH operational band \\
+$0.08$ & $4.0$ & $1.52 \times 10^{-8}$ & Hard sub-step design limit \\
+$0.25$ & $12.5$ & $1.37 \times 10^{-8}$ & Intermediate phase rotation ($\theta = 0.50\;\mathrm{rad}$) \\
+$0.80$ & $40.0$ & $9.75 \times 10^{-9}$ & High-angle quadrant transit \\
+$1.50$ & $75.0$ & $1.71 \times 10^{-7}$ & Nyquist resonance peak ($\omega\Delta t_{\mathrm{sub}} \to \pi/2$, $79.4\times$) \\
+$1.85$ & $92.5$ & $7.97 \times 10^{-8}$ & Super-Nyquist CFL ceiling (bounded by \texttt{sinCosDD}) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    name=leftpanel,
+    width=0.45\textwidth,
+    height=5.3cm,
+    xmode=linear,
+    ymode=log,
+    xmin=0.5, xmax=12.5,
+    ymin=1e-35, ymax=1e-7,
+    xtick={1,2,4,8,12},
+    xlabel={Midpoint Picard Passes $m$},
+    ylabel={Measured Error / Drift},
+    title={(a) $\D$ Midpoint Saturation ($T=0.16$)},
+    title style={font=\small\bfseries},
+    label style={font=\footnotesize},
+    tick label style={font=\scriptsize},
+    grid=both,
+    grid style={gray!20},
+    legend pos=south west,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50}
+  ]
+    \addplot[color=blue!75!black, thick, mark=square*, mark size=1.8pt] coordinates {
+      (1, 3.2416e-9)
+      (2, 8.9887e-9)
+      (4, 1.7330e-13)
+      (8, 7.4365e-23)
+      (12, 7.36e-33)
+    };
+    \addlegendentry{Rev.\ $\|\mathbf{q}_{\mathrm{back}}-\mathbf{q}_0\|$}
+    \addplot[color=red!75!black, thick, dashed, mark=triangle*, mark size=2.0pt] coordinates {
+      (1, 4.4661e-11)
+      (2, 1.5560e-9)
+      (4, 1.3978e-14)
+      (8, 3.723e-21)
+      (12, 3.723e-21)
+    };
+    \addlegendentry{Y6 Energy Drift (Q to D106)}
+  \end{axis}
+  \begin{axis}[
+    at={(leftpanel.east)}, anchor=west, xshift=1.45cm,
+    width=0.45\textwidth,
+    height=5.3cm,
+    xmode=linear,
+    ymode=log,
+    xmin=0, xmax=1.95,
+    ymin=1e-9, ymax=4e-7,
+    xlabel={Phase Angle $\omega \Delta t_{\mathrm{sub}}$},
+    ylabel={Off-Diag.\ $|\Delta \bar{H} / \bar{H}_0|$},
+    title={(b) Off-Diagonal BCH Nyquist Peak},
+    title style={font=\small\bfseries},
+    label style={font=\footnotesize},
+    tick label style={font=\scriptsize},
+    grid=both,
+    grid style={gray!20},
+    legend pos=north west,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50}
+  ]
+    \fill[green!12] (axis cs:0,1e-9) rectangle (axis cs:0.08,4e-7);
+    \draw[dashed, teal!75!black] (axis cs:0.08,1e-9) -- (axis cs:0.08,4e-7);
+    \draw[dotted, red!75!black, thick] (axis cs:1.5708,1e-9) -- (axis cs:1.5708,4e-7);
+    \addplot[color=teal!70!black, thick, mark=o, mark size=1.8pt] coordinates {
+      (0.02, 2.1513e-9)
+      (0.05, 1.0235e-8)
+      (0.08, 1.5153e-8)
+      (0.25, 1.3710e-8)
+      (0.80, 9.7498e-9)
+      (1.50, 1.7083e-7)
+      (1.85, 7.9656e-8)
+    };
+    \addlegendentry{$\delta q_0 = 10^{-4}$ Y4 Drift}
+    \node[anchor=south west, font=\scriptsize, text=teal!75!black, fill=white, fill opacity=0.88, inner sep=1pt] at (axis cs:0.10,1.4e-9) {$\le 0.08$};
+    \node[anchor=north east, font=\scriptsize, text=red!75!black, fill=white, fill opacity=0.88, inner sep=1pt] at (axis cs:1.54,3.3e-7) {$\pi/2$};
+  \end{axis}
+\end{tikzpicture}
+\caption{Live convergence and BCH sub-stepping stability of the $\D$ Tao extended integrator: (a) increasing implicit midpoint passes $m$ saturates Yoshida-6 energy drift at $3.72 \times 10^{-21}$ ($\Q\to\D$, $m \ge 8$) and compresses spatial reversibility residual to $7.36 \times 10^{-33}$ ($m = 12$); (b) off-diagonal perturbation ($\delta q_0 = 10^{-4}$) stays bounded for $\omega\Delta t_{\mathrm{sub}} \le 0.08$ before amplifying $79.4\times$ near the Nyquist fold $\omega\Delta t_{\mathrm{sub}} \to \pi/2$ and remaining bounded past $\pi/2$ by unitary \texttt{sinCosDD} rotation.}
+\label{fig:midpoint_and_nyquist}
+\end{figure}
+
+% ============================================================================
+\section{Yoshida-4 (\texttt{DD\_CBRT2}) and 106-Bit Yoshida-6 Solution~A Calibration}
+% ============================================================================
+
+\subsection{Fourth-Order Yoshida Composition via 106-Bit \texttt{DD\_CBRT2}}
+
+Composing three symmetric Strang-2 stages $S_4(\Delta t) = S_2(w_1^{(4)}\Delta t) \circ S_2(w_0^{(4)}\Delta t) \circ S_2(w_1^{(4)}\Delta t)$ annihilates the $\Delta t^2 \mathcal{C}_3$ shadow term identically when $2w_1^{(4)} + w_0^{(4)} = 1$ and $2(w_1^{(4)})^3 + (w_0^{(4)})^3 = 0$, giving $w_1^{(4)} = (2 - 2^{1/3})^{-1}$ and $w_0^{(4)} = -2^{1/3} w_1^{(4)}$~\cite{Yoshida1990}. Computing $2^{1/3}$ in IEEE-754 \texttt{Float64} injects a truncation error of $\approx 10^{-16}$, leaving $\mathcal{O}(10^{-16}\Delta t^3)$ third-order leakage across $10^6$ steps. Evaluating $2^{1/3}$ from the Newton--Halley 106-bit constant \texttt{DD\_CBRT2} established and formally kernel-certified in Volume~I (\nolinkurl{yoshida4_order_and_cbrt2_certified}, \nolinkurl{cbrt2_4step_from_5_over_4_certified}, Live Lean DOI \nolinkurl{10.5281/zenodo.24915900}~\cite{TBVolI2026}) reduces $|2 w_1^{(4)} + w_0^{(4)} - 1|$ and $|2(w_1^{(4)})^3 + (w_0^{(4)})^3|$ below $2.47 \times 10^{-32}$, yielding pure $\Delta t^4$ step collapse down to $3.40 \times 10^{-17}$.
+
+\subsection{Sixth-Order Yoshida Solution~A Weights and Permutation Sensitivity}
+
+Achieving sixth-order accuracy via seven symmetric Strang-2 stages,
+\begin{equation}
+  S_6(\Delta t)
+  = S_2(w_1 \Delta t) \circ S_2(w_2 \Delta t) \circ S_2(w_3 \Delta t)
+  \circ S_2(w_0 \Delta t) \circ S_2(w_3 \Delta t) \circ S_2(w_2 \Delta t) \circ S_2(w_1 \Delta t),
+  \label{eq:yoshida6_comp}
+\end{equation}
+requires simultaneous annihilation of all BCH terms at degrees $1$, $3$, and $5$~\cite{Yoshida1990,McLachlan1995}. During code verification of TriBody's sixth-order solver, we uncovered and resolved a subtle algebraic defect in legacy compositions where coefficients $w_1$ and $w_3$ had been accidentally transposed ($[w_3, w_2, w_1, w_0, w_1, w_2, w_3]$):
+
+\begin{theorem}[Permutation Sensitivity of Fifth-Order BCH Bracket Cancellation]
+Any permutation $\sigma \in \mathfrak{S}_3$ of the outer weights $(w_1, w_2, w_3)$ in a palindromic 7-stage composition~\eqref{eq:yoshida6_comp} preserves all symmetric power sums:
+\begin{equation}
+  \sum_{i=1}^7 \tilde{w}_i = w_0 + 2\sum_{k=1}^3 w_k = 1,
+  \qquad
+  \sum_{i=1}^7 \tilde{w}_i^3 = w_0^3 + 2\sum_{k=1}^3 w_k^3 = 0,
+  \qquad
+  \sum_{i=1}^7 \tilde{w}_i^5 = w_0^5 + 2\sum_{k=1}^3 w_k^5 = 0.
+  \label{eq:power_sums}
+\end{equation}
+However, expanding $\log\bigl(\prod_{i=1}^7 \exp(\tilde{w}_i \Delta t\,\widetilde{\mathcal{L}}_{\mathrm{S2}})\bigr)$ to fifth degree via nested palindromic BCH composition generates the non-commutative triple commutator $[\mathcal{L}_{\bar{H}}, [\mathcal{L}_{\bar{H}}, \mathcal{C}_3]]$---in particular $[\mathcal{L}_A, [\mathcal{L}_A, \mathcal{C}_3]]$ and $[\mathcal{L}_C, [\mathcal{L}_C, \mathcal{C}_3]]$---with exact scalar coefficient
+\begin{equation}
+  \Gamma_5(w_1, w_2, w_3)
+  = -\frac{1}{6} \sum_{k=1}^{3} (U_k + w_k)\bigl(w_k V_k - w_k^3 U_k\bigr),
+  \qquad
+  U_k = w_0 + 2\sum_{m=k+1}^{3} w_m,
+  \quad
+  V_k = w_0^3 + 2\sum_{m=k+1}^{3} w_m^3,
+  \label{eq:gamma5_functional}
+\end{equation}
+whose vanishing is \emph{not} invariant under non-trivial permutations $\sigma \in \mathfrak{S}_3$. Evaluating~\eqref{eq:gamma5_functional} over all six permutations of Yoshida~(1990) Solution~A~\eqref{eq:yoshida6_solA} yields $\Gamma_5 = 0$ (exact $8.56 \times 10^{-34}$ rational residual / $1.54 \times 10^{-33}$ in $\D$) in the canonical ordering $(w_1, w_2, w_3)$, whereas every non-canonical permutation leaves $\Gamma_5 \neq 0$ ($\Gamma_5(w_1,w_3,w_2) = -0.13781$, $\Gamma_5(w_2,w_1,w_3) = +0.00208$, $\Gamma_5(w_2,w_3,w_1) = -0.65510$, $\Gamma_5(w_3,w_1,w_2) = -1.13081$, and legacy transposed $\Gamma_5(w_3,w_2,w_1) = -1.37248$), injecting a degree-5 local BCH residual $O(\Delta t^5)$ that degrades global energy conservation from $O(\Delta t^6)$ to an exact $O(\Delta t^4)$ scaling plateau.
+\label{thm:permutation_bch}
+\end{theorem}
+
+\begin{proof}
+Each symmetric Strang-2 factor satisfies $\widetilde{\mathcal{L}}_{\mathrm{S2}}(w \Delta t) = w \Delta t\,\mathcal{L}_{\bar{H}} + w^3 \Delta t^3 \mathcal{C}_3 + w^5 \Delta t^5 \mathcal{C}_5 + \mathcal{O}(\Delta t^7)$. Notice that because every stage $\mathcal{X}_k, \mathcal{Y}_k$ has identical leading degree-1 operator proportional to $\mathcal{L}_{\bar{H}}$, all pure-$\mathcal{L}_{\bar{H}}$ Lie brackets up to degree~5 vanish identically ($[\mathcal{L}_{\bar{H}}, \mathcal{L}_{\bar{H}}] = 0$), leaving at degree~5 only the power-sum term $(\sum \tilde{w}_i^5)\Delta t^5 \mathcal{C}_5$ (which vanishes by~\eqref{eq:power_sums}) plus the single mixed commutator family $[\mathcal{L}_{\bar{H}}, [\mathcal{L}_{\bar{H}}, \mathcal{C}_3]]$. Applying the symmetric ternary BCH identity $\log(e^{\mathcal{X}} e^{\mathcal{Y}} e^{\mathcal{X}}) = 2\mathcal{X} + \mathcal{Y} + \frac{1}{6}([\mathcal{Y},[\mathcal{Y},\mathcal{X}]] - [\mathcal{X},[\mathcal{X},\mathcal{Y}]]) + \mathcal{O}(\Delta t^7)$ recursively from the central stage $\mathcal{Y}_3 = w_0\Delta t\,\mathcal{L}_{\bar{H}} + w_0^3\Delta t^3\mathcal{C}_3$ outward through $\mathcal{X}_k = w_k\Delta t\,\mathcal{L}_{\bar{H}} + w_k^3\Delta t^3\mathcal{C}_3$ ($k=3,2,1$), every cross bracket enters with $[\mathcal{X}_k, \mathcal{Y}_k] = (w_k V_k - w_k^3 U_k)\Delta t^4 [\mathcal{L}_{\bar{H}}, \mathcal{C}_3]$ and thus accumulates the closed-form weight $-\frac{1}{6}(U_k + w_k)(w_k V_k - w_k^3 U_k)$, giving~\eqref{eq:gamma5_functional} (independently verified with zero weighted free-algebra monomial residual in \nolinkurl{DIL-TB2-AUD-02}). Expanding $\mathcal{L}_{\bar{H}} = \mathcal{L}_A + \mathcal{L}_B + \omega \mathcal{L}_C$ splits this defect into $[\mathcal{L}_A, [\mathcal{L}_A, \mathcal{C}_3]]$, $[\mathcal{L}_B, [\mathcal{L}_B, \mathcal{C}_3]]$, and $\omega^2 [\mathcal{L}_C, [\mathcal{L}_C, \mathcal{C}_3]]$. Dividing the total per-step modified generator $\Delta t\,\widetilde{\mathcal{L}}_{\mathrm{S6}} = \Delta t\mathcal{L}_{\bar{H}} + \Delta t^5 \Gamma_5 [\mathcal{L}_{\bar{H}},[\mathcal{L}_{\bar{H}},\mathcal{C}_3]] + \mathcal{O}(\Delta t^7)$ by $\Delta t$ leaves an $\mathcal{O}(\Delta t^4)$ modified-Hamiltonian defect $\widetilde{H} = \bar{H} + \Delta t^4 H_{\mathrm{def}} + \mathcal{O}(\Delta t^6)$, directly explaining the observed global $O(\Delta t^4)$ energy slope $p = 4.0000$.
+
+Evaluating Yoshida~(1990) Solution~A roots~\cite{Yoshida1990} in full 106-bit $(\mathrm{hi}, \mathrm{lo})$ arithmetic gives
+\begin{align}
+  w_1 &= (\texttt{0.7845136104775573},\; \texttt{-3.5563524748377886e-17}), \nonumber\\
+  w_2 &= (\texttt{0.23557321335935813},\; \texttt{3.570263965698029e-18}), \nonumber\\
+  w_3 &= (\texttt{-1.177679984178871},\; \texttt{-2.0335583675283312e-17}), \nonumber\\
+  w_0 &= 1 - 2(w_1 + w_2 + w_3)
+      = (\texttt{1.3151863206839112},\; \texttt{4.9146537684668507e-17}),
+  \label{eq:yoshida6_solA}
+\end{align}
+verified by Dilaton 80-digit Newton refinement (\nolinkurl{DIL-TB2-AUD-02}) to be the exact IEEE-754 optimal double-double pairs ($\le 1.42 \times 10^{-33}$ root deviation), simultaneously annihilating $|\sum \tilde{w}_i - 1| < 10^{-31}$, $|\sum \tilde{w}_i^3| = 3.08 \times 10^{-33}$, and $|\sum \tilde{w}_i^5| = 4.93 \times 10^{-32}$ in $\D$ while canceling $\Gamma_5 = 0$ in canonical $[w_1, w_2, w_3, w_0, w_3, w_2, w_1]$ and leaving all five non-canonical permutations non-zero (verified in Appendix~\ref{app:python-repro}).
+\end{proof}
+
+Table~\ref{tab:permutation_defect} quantifies this exact BCH cancellation theorem directly on our 106-bit binary black-hole test problem ($T = 0.16$, $\omega = 10.0$, $m = 12$ midpoint passes): the transposed permutation $[w_3, w_2, w_1, w_0, w_1, w_2, w_3]$ drops by a rigid factor of $16.00\times$ per step halving ($p = 4.0001$, $R^2 = 1.0000$), whereas canonical $[w_1, w_2, w_3, w_0, w_3, w_2, w_1]$ with exact rational $\Q \to \D$ coupling constants restores the full $64\times$ sixth-order collapse across every octave ($+0.602\;\mathrm{dec/octave}$) from $+5.92\;\mathrm{dec}$ ($\Delta t = 0.08$) continuously to $+8.33\;\mathrm{dec}$ ($2.14 \times 10^8\times$) at $\Delta t = 0.005$ (contrast binary64-literal $\D$, which stalls at $6.00 \times 10^{-23}$ / $+6.51\;\mathrm{dec}$ due to Remark~\ref{rem:momentum_and_rational}).
+
+\begin{table}[t]
+\centering
+\caption{Head-to-Head Verification of Theorem~\ref{thm:permutation_bch}: Permuted vs.\ Canonical Yoshida-6 ($T = 0.16$, $\omega = 10.0$).}
+\label{tab:permutation_defect}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{C{0.09\linewidth}C{0.20\linewidth}Y C{0.25\linewidth}}
+\toprule
+$\Delta t$ & Permuted $[w_3,w_2,w_1]$ & Canonical $\Q \to \D$ (vs.\ F64-lit) & Recovered Precision ($\mathrm{dec}$, $\Q\to\D$) \\
+\midrule
+$0.08$ & $1.28 \times 10^{-11}$ & $1.52 \times 10^{-17}$ ($1.52 \times 10^{-17}$) & $+5.92\;\mathrm{dec}$ ($8.37 \times 10^5\times$) \\
+$0.04$ & $7.97 \times 10^{-13}$ & $2.38 \times 10^{-19}$ ($2.38 \times 10^{-19}$) & $+6.52\;\mathrm{dec}$ ($3.34 \times 10^6\times$) \\
+$0.02$ & $4.98 \times 10^{-14}$ & $3.72 \times 10^{-21}$ ($3.66 \times 10^{-21}$) & $+7.13\;\mathrm{dec}$ ($1.34 \times 10^7\times$) \\
+$0.01$ & $3.11 \times 10^{-15}$ & $5.82 \times 10^{-23}$ ($2.26 \times 10^{-23}$) & $+7.73\;\mathrm{dec}$ ($5.35 \times 10^7\times$) \\
+$0.005$ & $1.94 \times 10^{-16}$ & $9.09 \times 10^{-25}$ ($6.00 \times 10^{-23}$) & $+8.33\;\mathrm{dec}$ ($2.14 \times 10^8\times$) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+% ============================================================================
+\section{Live Step-Collapse Empirical Convergence Matrix}
+\label{sec:step_collapse}
+% ============================================================================
+
+To validate asymptotic scaling cleanly without adaptive sub-step masking, the automated BCH order-regression harness fixes $n_{\mathrm{sub}} = 1$ with globally constant $\omega = 10.0$, $m = 12$ midpoint iterations, and $T = 0.16$ across $\Delta t \in \{0.005, 0.01, 0.02, 0.04, 0.08\}$.
+
+\paragraph{Elimination of the Apparent $O(10^{-23})$ Plateau (\nolinkurl{DIL-TB2-AUD-01}).}
+When the Hamiltonian $H_{\mathrm{SS}}$~\eqref{eq:h_ss} and canonical gradient $\mathbf{F}_{ij}^{\mathrm{SS}}$~\eqref{eq:dpdt_so} are initialized from IEEE-754 decimal literals $\mathrm{fl}(0.01)$ and $\mathrm{fl}(0.03)$, the binary64 rounding opposition $3\,\mathrm{fl}(0.01) - \mathrm{fl}(0.03) = +1.7347 \times 10^{-18}$ leaves an artificial energy--force discrepancy of $5.78 \times 10^{-17}$ in $\D$, causing Canonical Yoshida-6 energy drift to plateau at $2.26 \times 10^{-23}$ ($\Delta t = 0.01$) and $6.00 \times 10^{-23}$ ($\Delta t = 0.005$; $p = 4.3207^{*}$, $R^2 = 0.8317$ on $[0.005, 0.04]$). Promoting $(K_{\mathrm{fac}}, C_{03}, C_{01}) = (\frac{7}{80}, \frac{3}{100}, \frac{1}{100})$ in $\D$ via exact rational \texttt{dd\_div} restores exact $3\lambda_{\mathrm{SS}}$ consistency and uncovers the true mathematical scaling across Table~\ref{tab:bch_step_collapse} and Figure~\ref{fig:bch_step_collapse}: Strang-2 decays by $4.00\times$ per halving ($p = 2.0001$, $R^2 = 1.0000$), Yoshida-4 decays by $16.00\times$ ($p = 4.0003$, $R^2 = 1.0000$), Permuted Y6 locks onto $O(\Delta t^4)$ ($p = 4.0001$, $R^2 = 1.0000$), and Canonical $\Q\to\D$ Yoshida-6 collapses cleanly by $64\times$ per halving down to $9.09 \times 10^{-25}$ at $\Delta t = 0.005$ ($p = 5.9999$ on $[0.005, 0.04]$; $p = 5.9996$, $R^2 = 1.000000$ across the full five-point span $[0.005, 0.08]$, a $66.0\times$ reduction vs.\ the float-literal artifact!). Across all step sizes and schemes, transverse manifold parity holds identically at $\|\mathbf{q}-\mathbf{x}\|_2 + \|\mathbf{p}-\mathbf{y}\|_2 = 0.00$.
+
+\paragraph{50-Step Production Benchmark ($\Delta t = 0.02$, $T = 1.0$, Adaptive Frozen $\omega = 94.9995 \approx 95.0$).}
+Evaluating~\eqref{eq:smooth_rmin}--\eqref{eq:bch_substep_rule} on the spinning binary black-hole initial state at $\Delta t = 0.02$ gives $\mathcal{R}_\beta(\mathbf{q}_0) = 3.00$, uncapped coupling $\omega_{\mathrm{uncapped}} = 3038.78$, and CFL-capped frozen macro-step coupling $\omega = 1.89999 / 0.02 = 94.9995 \approx 95.0$ with $n_{\mathrm{sub}} = \lceil 94.9995 \times 0.02 / 0.08 \rceil = 24$. Integrating $50$ macro-steps ($T = 1.0$) with the interactive default $m = 4$ Picard passes under $\D$ implicit-midpoint Yoshida-4 bounds binary $1.5\mathrm{PN}+2\mathrm{PN}$ energy drift at $1.01 \times 10^{-18}$ with $0.00$ manifold defect, outperforming IEEE-754 \texttt{Float64} explicit Tao Yoshida-4 by $+14.45\;\mathrm{dec}$ at matched sub-stepping ($n_{\mathrm{sub}} = 24$: $2.83 \times 10^{-4}$) and by $+15.82\;\mathrm{dec}$ without sub-stepping ($n_{\mathrm{sub}} = 1$: $6.77 \times 10^{-3}$; reproduced deterministically in Appendix~\ref{app:python-repro} Check~8). On the complementary Volume~I close-encounter scalar spin--orbit benchmark~\cite[Table~5.1, Row~5]{TBVolI2026}, \texttt{Float64} explicit Tao accumulates $1.60 \times 10^{-3}$ drift versus $7.64 \times 10^{-17}$ in $\D$ Yoshida-4 ($+13.32\;\mathrm{dec}$ improvement).
+
+\begin{table}[t]
+\centering
+\caption{Live TriBody $\D$ BCH Step-Collapse Convergence Sweep ($T = 0.16$, $\omega = 10.0$, $\|\mathbf{q}-\mathbf{x}\|+\|\mathbf{p}-\mathbf{y}\| = 0.00$).}
+\label{tab:bch_step_collapse}
+\resizebox{\linewidth}{!}{\scriptsize\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Scheme & $\Delta t = 0.005$ & $\Delta t = 0.01$ & $\Delta t = 0.02$ & $\Delta t = 0.04$ & $\Delta t = 0.08$ & Slope $p$ & $R^2$ \\
+\midrule
+Strang-2 ($O(\Delta t^2)$) & $3.39 \times 10^{-11}$ & $1.35 \times 10^{-10}$ & $5.42 \times 10^{-10}$ & $2.17 \times 10^{-9}$ & $8.67 \times 10^{-9}$ & $2.0001$ & $1.0000$ \\
+Yoshida-4 ($O(\Delta t^4)$) & $3.40 \times 10^{-17}$ & $5.43 \times 10^{-16}$ & $8.69 \times 10^{-15}$ & $1.39 \times 10^{-13}$ & $2.23 \times 10^{-12}$ & $4.0003$ & $1.0000$ \\
+Permuted Y6 (Defect) & $1.94 \times 10^{-16}$ & $3.11 \times 10^{-15}$ & $4.98 \times 10^{-14}$ & $7.97 \times 10^{-13}$ & $1.28 \times 10^{-11}$ & $4.0001$ & $1.0000$ \\
+Y6 (F64-literal diag.) & $6.00 \times 10^{-23}$ & $2.26 \times 10^{-23}$ & $3.66 \times 10^{-21}$ & $2.38 \times 10^{-19}$ & $1.52 \times 10^{-17}$ & $4.3207^{*}$ & $0.8317$ \\
+Canonical Y6 ($\Q \to \D$) & $9.09 \times 10^{-25}$ & $5.82 \times 10^{-23}$ & $3.72 \times 10^{-21}$ & $2.38 \times 10^{-19}$ & $1.52 \times 10^{-17}$ & $5.9996$ & $1.0000$ \\
+\bottomrule
+\end{tabular}}\\[0.5ex]
+\footnotesize $^{*}$Binary64-literal diagnostic stalls at $\Delta t \le 0.01$ due to $3\,\mathrm{fl}(0.01) - \mathrm{fl}(0.03) \neq 0$ (Remark~\ref{rem:momentum_and_rational}); promoting $(C_{03}, C_{01}) = (\frac{3}{100}, \frac{1}{100})$ in $\D$ recovers unbroken $p = 5.9996$ ($5.9999$ on $[0.005, 0.04]$, $R^2 = 1.000000$) down to $9.09 \times 10^{-25}$.
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    width=0.88\textwidth,
+    height=6.4cm,
+    xmode=log,
+    ymode=log,
+    xmin=0.004, xmax=0.10,
+    ymin=3e-26, ymax=1e-7,
+    xtick={0.005, 0.01, 0.02, 0.04, 0.08},
+    xticklabels={$0.005$, $0.01$, $0.02$, $0.04$, $0.08$},
+    xlabel={Macro-Step Size $\Delta t$},
+    ylabel={Max Rel.\ Hamiltonian Drift $|\Delta H / H_0|$},
+    title={TriBody $\D$ Tao Extended BCH Step-Collapse Convergence ($T=0.16$, $\omega=10.0$)},
+    title style={font=\small\bfseries},
+    label style={font=\small},
+    tick label style={font=\footnotesize},
+    grid=both,
+    grid style={gray!20},
+    legend pos=south east,
+    legend style={font=\scriptsize, fill=white, fill opacity=0.92, draw=gray!50}
+  ]
+    \addplot[color=blue!75!black, thick, mark=square*, mark size=2pt] coordinates {
+      (0.005, 3.39e-11)
+      (0.01, 1.35e-10)
+      (0.02, 5.42e-10)
+      (0.04, 2.17e-9)
+      (0.08, 8.67e-9)
+    };
+    \addlegendentry{Strang-2 ($p = 2.0001$)}
+    \addplot[color=teal!70!black, thick, mark=triangle*, mark size=2.2pt] coordinates {
+      (0.005, 3.40e-17)
+      (0.01, 5.43e-16)
+      (0.02, 8.69e-15)
+      (0.04, 1.39e-13)
+      (0.08, 2.23e-12)
+    };
+    \addlegendentry{Yoshida-4 ($p = 4.0003$)}
+    \addplot[color=orange!85!black, thick, dashed, mark=diamond*, mark size=2.2pt] coordinates {
+      (0.005, 1.94e-16)
+      (0.01, 3.11e-15)
+      (0.02, 4.98e-14)
+      (0.04, 7.97e-13)
+      (0.08, 1.28e-11)
+    };
+    \addlegendentry{Permuted Y6 Defect ($p = 4.0001$)}
+    \addplot[color=gray!75!black, thick, dotted, mark=o, mark size=2pt] coordinates {
+      (0.005, 6.00e-23)
+      (0.01, 2.26e-23)
+      (0.02, 3.66e-21)
+      (0.04, 2.38e-19)
+      (0.08, 1.52e-17)
+    };
+    \addlegendentry{Y6 F64-literal ($3\,\mathrm{fl}(0.01) \neq \mathrm{fl}(0.03)$ artifact)}
+    \addplot[color=red!75!black, very thick, mark=*, mark size=2pt] coordinates {
+      (0.005, 9.09e-25)
+      (0.01, 5.82e-23)
+      (0.02, 3.72e-21)
+      (0.04, 2.38e-19)
+      (0.08, 1.52e-17)
+    };
+    \addlegendentry{Canonical Y6 (Q to D106, p = 5.9996)}
+  \end{axis}
+\end{tikzpicture}
+\caption{Log-log step-collapse scaling across $\Delta t \in [0.005, 0.08]$. Transposing $(w_1, w_3)$ locks the 7-stage scheme onto an $O(\Delta t^4)$ slope ($4.0001$), while raw binary64 literals induce a false $O(10^{-23})$ plateau at $\Delta t \le 0.01$ due to $3\,\mathrm{fl}(0.01) - \mathrm{fl}(0.03) \neq 0$. Exact $\Q\to\D$ coupling promotion recovers unbroken $p = 5.9996$ ($R^2 = 1.000000$) down to $9.09 \times 10^{-25}$ ($+8.33\;\mathrm{dec}$ over permuted Y6).}
+\label{fig:bch_step_collapse}
+\end{figure}
+
+% ============================================================================
+\section{Verification Gates, Lean~4.36.0 Roadmap, and Quad-Directorate Clearances}
+% ============================================================================
+
+Table~\ref{tab:ivv_tb2_scorecard} consolidates all eight Volume~II verification gates (\nolinkurl{IVV-TB2-01..06} and \nolinkurl{IVV-PNT-TB2-01..02}) across the 106-bit extended symplectic integrator, interactive BCH order-regression suite, 50-step binary production benchmark, relativistic PNT chronometric margin analysis (\S\ref{subsec:pnt_clearance}), Dilaton Studio Core differential audit (\S\ref{subsec:dilaton_clearance}), and $10/10$ Appendix~\ref{app:python-repro} deterministic checks. Upstream Volume~I is \textbf{100\% LIVE across all three Zenodo artifacts}~\cite{TBVolI2026}: Preprint DOI \nolinkurl{10.5281/zenodo.24883017}, Companion Software DOI \nolinkurl{10.5281/zenodo.24912920}, and Mathlib-free Lean~4.36.0 / Lake~5.0 Formal Verification Archive DOI \nolinkurl{10.5281/zenodo.24915900} ($40/40$ \texttt{KERNEL\_ONLY} theorems in namespace \texttt{TriBodyVol1.*}, advancing the Unified Foundry to $602/602$ \texttt{KERNEL\_ONLY} across $16$ live archives anchored onto~\cite{QDVolVIICapstone2026} under dispatch \texttt{BDS-LEAN-DIR-2026-TB-SPECIAL-VOL1-CONVERGENCE}). Anchoring on this live foundation, Table~\ref{tab:lean_vol2_contracts} scopes the three post-software Mathlib-free Lean~4.36.0 \texttt{KERNEL\_ONLY} contracts exported under module \texttt{TriBodyVol2} strictly to algebraic, rational, polynomial, and finite-$m$ statements (continuous Picard Banach convergence, multi-step numerical propagation, and Floquet eigenvalues remain verified classically in Companion Software). Volume~II's own Companion Software DOI and Lean~4.36.0 Archive DOI remain \textbf{strictly unminted} ahead of Preprint issuance under Reserved Preprint DOI \nolinkurl{10.5281/zenodo.24913121}, while downstream Volume~III (variational SALI/FTLE and pure Artin braids) and Volume~IV (Capstone Grand Synthesis) remain staged at \texttt{v0.1-PreDraft} with zero Zenodo DOIs claimed.
+
+\begin{table}[t]
+\centering
+\caption{Volume~II Verification \& Validation (\texttt{IVV-TB2-01..06} \& \texttt{IVV-PNT-TB2-01..02}) Scorecard.}
+\label{tab:ivv_tb2_scorecard}
+{\scriptsize\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{P{0.175\linewidth}P{0.195\linewidth}Yc}
+\toprule
+Gate ID & Target & Verified Metric & Status \\
+\midrule
+\nolinkurl{IVV-TB2-01} & Solution~A $\D$ Weights & $|\sum w_i - 1| < 10^{-31}$, $|\sum w_i^3| = 3.08 \times 10^{-33}$, $|\sum w_i^5| = 4.93 \times 10^{-32}$ & PASS \\
+\nolinkurl{IVV-TB2-02} & \texttt{sinCosDD} $\omega$-Rotation & Unit circle $9.63 \times 10^{-33}$ ($\le 1.85\times 10^{-32}$ to $100\;\mathrm{rad}$), norm inv.\ $3.01 \times 10^{-36}$ & PASS \\
+\nolinkurl{IVV-TB2-03} & Midpoint \& Reversibility & $S_6(-0.04)\circ S_6(0.04)$ closure $7.36 \times 10^{-33}$ ($\Q_3$) / $5.85 \times 10^{-32}$ ($\Q_2$) / $7.72 \times 10^{-34}$ (lit.), $|\Delta \mathcal{M}| = 0.00$ & PASS \\
+\nolinkurl{IVV-TB2-04} & Permutation BCH Defect & Canonical $[w_1,w_2,w_3]$ ($\Gamma_5=0$) gains $+7.13\;\mathrm{dec}$ ($\Delta t=0.02$) to $+8.33\;\mathrm{dec}$ ($0.005$) & PASS \\
+\nolinkurl{IVV-TB2-05} & Step Collapse \& F64 Gain & Unbroken $2.0001 / 4.0003 / 5.9996$ ($\Q\to\D$); 50-step binary $+14.45$/$+15.82\;\mathrm{dec}$ & PASS \\
+\nolinkurl{IVV-TB2-06} & Appendix~A Reproduction & Pure-Python \texttt{verify\_tb\_vol2.py} $10/10$ checks (incl.\ \texttt{Fraction} EFT \& $\Q\to\D$) & PASS \\
+\nolinkurl{IVV-PNT-TB2-01} & BCRS / $^{87}\mathrm{Sr}$ Clock Margin & Induced bias $3.67\times 10^{-29}$ ($1\;\mathrm{AU}$) \& $1.86\times 10^{-22}$ ($\Phi/c^2=0.05$); $>3.3\;\mathrm{dec}$ below $^{87}\mathrm{Sr}$ & PASS \\
+\nolinkurl{IVV-PNT-TB2-02} & Linear Momentum Parity & 50-step Y6 \& $N=3$ unequal-mass $\dot{\mathbf{P}} = \mathbf{0}$; $\|\Delta\mathbf{P}\|_2 = 0.00 < 10^{-32}$ in $\D$ & PASS \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Scoped Post-Software Lean~4.36.0 \texttt{KERNEL\_ONLY} Contracts Exported by Volume~II (\texttt{TriBodyVol2}).}
+\label{tab:lean_vol2_contracts}
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{P{0.31\linewidth}Y P{0.19\linewidth}}
+\toprule
+Target Identifier & Algebraic / Rational / Finite-$m$ Lean~4.36.0 Contract & Anchored Section \\
+\midrule
+\nolinkurl{tao_extended_midpoint_reversibility} & Algebraic midpoint-equation involution $(q_0,q_1,h)\mapsto (q_1,q_0,-h)$ and palindromic $S_6(-\Delta t)\circ S_6(\Delta t) = \mathrm{id}$ word inversion & Prop.~\ref{prop:reversibility_manifold}(a) \\
+\nolinkurl{bch_substep_commutator_decay} & Exact $\Q[\mathrm{SolA}]$ power-sum annihilation~\eqref{eq:power_sums}, $\Gamma_5$ polynomial cancellation/defect across $\mathfrak{S}_3$, and rational bound $\omega\Delta t_{\mathrm{sub}} \le 2/25 \implies (\omega\Delta t_{\mathrm{sub}})^2 \le 4/625 < 1$ & Lemma~\ref{lem:nyquist_resonance}, Thm.~\ref{thm:permutation_bch} \\
+\nolinkurl{manifold_projection_parity_contract} & Finite-$m$ exact diagonal parity for identical vector fields $F_1 = F_2$ yielding $\|\mathbf{q}-\mathbf{x}\|+\|\mathbf{p}-\mathbf{y}\| = 0$ & Prop.~\ref{prop:reversibility_manifold}(c) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\subsection{Nath Darsana V2.0 Independent Audit (\texttt{TB2-AUD-01..09})}
+\label{subsec:nath_clearance}
+
+Independent technical verification by the Nath~Darsana~V2.0~Core (\url{https://nathdarsana.bhutadamarasena.com/}) and cross-check against the Purist Lean Proof Foundry audit resolved all nine technical findings (\nolinkurl{TB2-AUD-01..09}) under seal \texttt{SEAL\_NATH\_DARSANA\_2026\_TB\_SPECIAL\_VOL2\_CLEARED}:
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Eq.~\eqref{eq:c3_explicit} Symbolic BCH Verification (\nolinkurl{TB2-AUD-01}):} Corrected the sign and asymmetry of $[\mathcal{L}_A,\mathcal{L}_B,\omega\mathcal{L}_C]$ double commutators in~\eqref{eq:c3_explicit} and verified zero monomial discrepancy against the truncated free-algebra logarithm $\log(e^{\frac{1}{2}\mathcal{L}_A} e^{\frac{1}{2}\mathcal{L}_B} e^{\omega\mathcal{L}_C} e^{\frac{1}{2}\mathcal{L}_B} e^{\frac{1}{2}\mathcal{L}_A})$ (Appendix~\ref{app:python-repro} Check~2).
+  \item \textbf{Units, Couplings, and Spin-Precession Boundary (\nolinkurl{TB2-AUD-02}):} Clarified geometric units ($G = 1$), dimensionless couplings $\lambda_{\mathrm{SO}} = 1/20$, $\lambda_{\mathrm{SS}} = 1/100$, kinematic shorthand $\mathbf{v}_i \coloneqq \mathbf{p}_i/m_i$ vs.\ canonical velocity $\dot{\mathbf{q}}_i$, and constant spin vectors $\mathbf{S}_i$ with dynamic precession staged for Vols.~III--IV.
+  \item \textbf{Nyquist Resonance, Soft-Min, and Frozen-$\omega$ Symplecticity (\nolinkurl{TB2-AUD-03}--\nolinkurl{TB2-AUD-05}):} Refined Lemma~\ref{lem:nyquist_resonance} to state formal BCH convergence loss near $\theta = \pi$ while \texttt{sinCosDD} unitarity preserves bounded trajectories past $\pi/2$; explicitly documented the $0.01$ guard in~\eqref{eq:smooth_rmin}, the frozen-per-macro-step $\omega(\mathcal{R}_\beta, \Delta t)$ symplecticity policy, the Banach contraction condition $|h|L < 2$ in Proposition~\ref{prop:reversibility_manifold}(a), finite-$m$ bit-for-bit diagonal invariance in Proposition~\ref{prop:reversibility_manifold}(c), and $m = 4$ (production) vs.\ $m = 12$ ($\D$ verification) roles.
+  \item \textbf{Full $\mathfrak{S}_3$ Permutation Matrix and 50-Step Production Parity (\nolinkurl{TB2-AUD-06}--\nolinkurl{TB2-AUD-07}):} Audited all six permutations of $(w_1,w_2,w_3)$ in $\Gamma_5$ (confirming exact $\Gamma_5(w_2,w_1,w_3) = +0.00208$), added modified-Hamiltonian order explanation in Theorem~\ref{thm:permutation_bch}, reconciled the 50-step binary $1.5\mathrm{PN}+2\mathrm{PN}$ benchmark ($\omega = 94.9995$, $n_{\mathrm{sub}} = 24$, $m = 4$: $1.01 \times 10^{-18}$ in $\D$ vs.\ $2.83 \times 10^{-4}$ / $6.77 \times 10^{-3}$ in \texttt{Float64}) with Vol.~I Table~5.1 Row~5, and upgraded \texttt{verify\_tb\_vol2.py} using exact rational constants \texttt{7/80}, \texttt{3/100}, \texttt{1/100}.
+  \item \textbf{Lean~4.36.0 Scope and Vol.~I Live Triplet Sync (\nolinkurl{TB2-AUD-08}--\nolinkurl{TB2-AUD-09}):} Scoped Table~\ref{tab:lean_vol2_contracts} strictly to Mathlib-free algebraic/rational/finite-$m$ \texttt{KERNEL\_ONLY} contracts, synchronized live upstream Vol.~I Lean Archive DOI \nolinkurl{10.5281/zenodo.24915900} ($40/40$; Unified Foundry $602/602$), and preserved Vol.~II Software \& Lean DOIs as strictly unminted.
+\end{enumerate}
+
+\subsection{Relativistic PNT Engine Operational Directorate Audit (\texttt{PNT-AUD-01..04})}
+\label{subsec:pnt_clearance}
+
+Following Nath~Darsana clearance (\S\ref{subsec:nath_clearance}), the Relativistic PNT Engine Lead Operational Directorate (\url{https://pnt.bhutadamarasena.com/}) executed four operational and archival audits (\nolinkurl{PNT-AUD-01..04}) prior to Dilaton Studio Core finalization:
+
+\begin{table}[t]
+\centering
+\caption{Relativistic PNT Chronometric Redshift Coupling Audit (\texttt{IVV-PNT-TB2-01}, $1\;\mathrm{AU}$ BCRS \& $\Phi/c^2 = 0.05$).}
+\label{tab:pnt_chronometric_audit}
+{\footnotesize\setlength{\tabcolsep}{2pt}
+\begin{tabularx}{\linewidth}{P{0.21\linewidth}P{0.13\linewidth}P{0.21\linewidth}P{0.19\linewidth}Y}
+\toprule
+Propagator Regime & Max $|\Delta H/H_0|$ & $1\;\mathrm{AU}$ BCRS Bias & Strong-Field ($\Phi/c^2=0.05$) & Ratio vs.\ $^{87}\mathrm{Sr}$ Floor \\
+\midrule
+\texttt{Float64} Explicit Tao ($n_{\mathrm{sub}}=1$) & $6.77 \times 10^{-3}$ & $6.68 \times 10^{-11}$ ($5.77\;\mu\mathrm{s/d}$) & $3.39 \times 10^{-4}$ & $8.81 \times 10^{14}\times$ (FAIL) \\
+\texttt{Float64} Explicit Tao ($n_{\mathrm{sub}}=24$) & $2.83 \times 10^{-4}$ & $2.79 \times 10^{-12}$ ($241\;\mathrm{ns/d}$) & $1.42 \times 10^{-5}$ & $3.68 \times 10^{13}\times$ (FAIL) \\
+Permuted Y6 Defect ($\Delta t = 0.02$) & $4.98 \times 10^{-14}$ & $4.92 \times 10^{-22}$ ($4.25\times 10^{-8}\;\mathrm{ns/d}$) & $2.49 \times 10^{-15}$ & $6.48 \times 10^{3}\times$ (FAIL) \\
+$\D$ Prod.\ Y4 ($m=4, n_{\mathrm{sub}}=24$) & $1.01 \times 10^{-18}$ & $9.97 \times 10^{-27}$ ($8.61\times 10^{-13}\;\mathrm{ns/d}$) & $5.05 \times 10^{-20}$ & $0.131\times$ (PASS) \\
+Canonical $\Q\to\D$ Y6 ($\Delta t = 0.02$) & $3.72 \times 10^{-21}$ & $3.67 \times 10^{-29}$ ($3.17\times 10^{-15}\;\mathrm{ns/d}$) & $1.86 \times 10^{-22}$ & $4.84 \times 10^{-4}\times$ (PASS) \\
+Canonical $\Q\to\D$ Y6 ($\Delta t = 0.01$) & $5.82 \times 10^{-23}$ & $5.74 \times 10^{-31}$ ($4.96\times 10^{-17}\;\mathrm{ns/d}$) & $2.91 \times 10^{-24}$ & $7.57 \times 10^{-6}\times$ (PASS) \\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{LaTeX Typographic, Pure-ASCII \& OPSEC Hygiene Remediation (\nolinkurl{PNT-AUD-01}):} Replaced raw Markdown bold delimiters in Section~6 with valid \LaTeX{} \texttt{\textbackslash textbf\{\}} commands, converted remaining non-ASCII UTF-8 em-dashes to pure ASCII \texttt{---}, connected all cross-reference labels cleanly, and verified zero internal filenames or private workspace paths anywhere in the manuscript.
+  \item \textbf{SI Operational Darboux Homogeneity (\nolinkurl{PNT-AUD-02}):} Formalized Remark~\ref{rem:si_darboux} proving exact canonical Darboux invariance between dimensionless Eq.~\eqref{eq:tao_hc} and dimensional PNT SI phase vectors $(\mathbf{q}_i^{\mathrm{SI}}, \mathbf{p}_i^{\mathrm{SI}})$.
+  \item \textbf{BCRS / $^{87}\mathrm{Sr}$ Clock Chronometry \& $L_{\mathrm{TCL}}$ Security (\nolinkurl{PNT-AUD-03} / \nolinkurl{IVV-PNT-TB2-01}):} Using Volume~I's certified IAU~2024 secular rate $L_{\mathrm{TCL}} = 6.4839 \times 10^{-10}$ ($+56.020896\;\mu\mathrm{s/day}$) and $^{87}\mathrm{Sr}$ systematic clock floor $3.842 \times 10^{-19}$ ($3.5211\;\mathrm{mm}$) alongside Earth ($\Phi_\oplus/c^2 = 6.9535 \times 10^{-10}$), perilune ($\Phi_M/c^2 = 2.9625 \times 10^{-11}$), and $1\;\mathrm{AU}$ BCRS ($\Phi_\odot/c^2 = 9.8706 \times 10^{-9}$) gravitational potentials, Table~\ref{tab:pnt_chronometric_audit} demonstrates that un-substepped \texttt{Float64} explicit Tao leaks $5.77\;\mu\mathrm{s/day}$ ($10.3\%$ of $L_{\mathrm{TCL}}$) at $1\;\mathrm{AU}$ and legacy permuted Y6 violates the $^{87}\mathrm{Sr}$ floor by $6.48\times 10^3\times$ in strong-field gravity ($\Phi/c^2 = 0.05$). Restoring Canonical $\Q\to\D$ Yoshida-6 bounds induced coordinate-time drift to $3.67 \times 10^{-29}$ at $1\;\mathrm{AU}$ and $1.86 \times 10^{-22}$ at $\Phi/c^2 = 0.05$ ($\Delta t = 0.02$; $>3.3\;\mathrm{dec}$ strictly below $^{87}\mathrm{Sr}$), tightening at $\Delta t = 0.01$ to $5.74 \times 10^{-31}$ ($1\;\mathrm{AU}$) and $2.91 \times 10^{-24}$ ($\Phi/c^2 = 0.05$, $>5.1\;\mathrm{dec}$ below $^{87}\mathrm{Sr}$).
+  \item \textbf{Linear Momentum Invariance \& Multi-Check Parity (\nolinkurl{PNT-AUD-04} / \nolinkurl{IVV-PNT-TB2-02}):} Verified exact translation invariance $\|\Delta \mathbf{P}\|_2 = 0.00 \times 10^0$ ($< 10^{-32}$) across 50 Canonical Yoshida-6 steps in $\D$ while isolating physical spin-torque precession of $\mathbf{L}_{\mathrm{orb}}$ ($8.891 \times 10^{-4}$) under frozen $\mathbf{S}_i$.
+\end{enumerate}
+
+\subsection{Dilaton Studio Core Final Quad-Ratification Audit (\texttt{DIL-TB2-AUD-01..06})}
+\label{subsec:dilaton_clearance}
+
+{\raggedright
+Concluding Quad-Directorate peer verification, Dilaton Studio Theoretical Field \& Computational Physics Core (\url{https://dilatonstudio.bhutadamarasena.com/}) executed six independent mathematical, numerical, and archival audits (\nolinkurl{DIL-TB2-AUD-01..06}) plus MiKTeX \texttt{pdfTeX} typographic clearance (\nolinkurl{DIL-FIX-01..03}), elevating the manuscript from \texttt{v1.2-PNT-Ratified}, \texttt{v1.3-Quad-Ratified}, and \texttt{v1.4-Quad-Ratified-Final} to \texttt{v1.5-Quad-Ratified-Final} under seal \texttt{SEAL\_DILATON\_STUDIO\_2026\_TB\_SPECIAL\_VOL2\_CLEARED}.
+\par}
+\begin{enumerate}[label=(\arabic*)]
+  \item \textbf{Root-Cause Elimination of Apparent $O(10^{-23})$ Saturation (\nolinkurl{DIL-TB2-AUD-01}):} Proved that the $\Delta t \le 0.01$ turnover ($2.26 \times 10^{-23} \to 6.00 \times 10^{-23}$; $p = 4.3207^{*}$) in binary64-literal $\D$ runs originated solely from IEEE-754 decimal rounding opposition $3\,\mathrm{fl}(0.01) - \mathrm{fl}(0.03) = +1.7347 \times 10^{-18}$ between $H_{\mathrm{SS}}$~\eqref{eq:h_ss} and $\mathbf{F}_{ij}^{\mathrm{SS}}$~\eqref{eq:dpdt_so}. Reconciled Tables~\ref{tab:midpoint_convergence}, \ref{tab:permutation_defect}, \ref{tab:bch_step_collapse}, \ref{tab:pnt_chronometric_audit}, and Figure~\ref{fig:bch_step_collapse} under exact $\Q \to \D$ promotion, recovering unbroken $p = 5.9996$ ($R^2 = 1.000000$) scaling down to $9.09 \times 10^{-25}$ at $\Delta t = 0.005$ ($66.0\times$ cleaner; consistent $+0.602\;\mathrm{dec/octave}$ recovery up to $+8.33\;\mathrm{dec}$).
+  \item \textbf{Weighted Free-Algebra $\Gamma_5$ \& 80-Digit SolA Root Optimality (\nolinkurl{DIL-TB2-AUD-02}):} Verified Theorem~\ref{thm:permutation_bch} directly via truncated $\mathbb{Q}\langle \mathcal{L}_{\bar{H}}, \mathcal{C}_3, \mathcal{C}_5\rangle$ series expansion (zero residual across all degree-5 words) and confirmed by 80-digit Newton refinement that $(w_1, w_2, w_3, w_0)$ in~\eqref{eq:yoshida6_solA} are exact IEEE-754 optimal double-double pairs ($\le 1.42 \times 10^{-33}$ deviation; exact rational $\Gamma_5 = 8.56 \times 10^{-34}$).
+  \item \textbf{$N=3$ Unequal-Mass Variational/Momentum Proof \& $\bar{H}|_{\mathcal{M}_{\mathrm{diag}}} \equiv 2H$ (\nolinkurl{DIL-TB2-AUD-03}):} Added the diagonal projection identity $\bar{H}|_{\mathcal{M}_{\mathrm{diag}}} \equiv 2H$ and Remark~\ref{rem:momentum_and_rational}, confirming pairwise third-law antisymmetry $\mathbf{F}_{ji} = -\mathbf{F}_{ij}$ and canonical Jacobian parity for heterogeneous $N = 3$ masses ($m_1 \neq m_2 \neq m_3$) while explaining physical $\dot{\mathbf{L}}_{\mathrm{orb}} \neq \mathbf{0}$ under frozen spins.
+  \item \textbf{Exact \texttt{Fraction.from\_float} EFT \& High-Angle \texttt{sinCosDD} Audit (\nolinkurl{DIL-TB2-AUD-04}):} Cross-verified \texttt{two\_sum} and \texttt{two\_prod} against exact \texttt{Fraction.from\_float} arithmetic ($0.00$ error, matching Volume~I~\cite{TBVolI2026}) and audited \texttt{sinCosDD} unitarity $\le 1.85 \times 10^{-32}$ up to $\theta = 100.0\;\mathrm{rad}$.
+  \item \textbf{LaTeX Typographic Width, Macro Protection, Bibliography \& Listing Hygiene (\nolinkurl{DIL-TB2-AUD-05}, \nolinkurl{DIL-FIX-01..03}):} Hardened \texttt{\textbackslash Q}, \texttt{\textbackslash D}, \texttt{\textbackslash R} via e-\TeX{} \texttt{\textbackslash protected\textbackslash def} and \texttt{\textbackslash protect} in \texttt{pgfplots} legends, escaped every text-mode \texttt{\&}, wrapped the Dilaton Studio header URL cleanly and adjusted Table~\ref{tab:bch_step_collapse}, \ref{tab:ivv_tb2_scorecard}, and \ref{tab:pnt_chronometric_audit} widths for zero overfull boxes, widened bibliography labels to \texttt{\{11\}} citing~\cite{QDVolVIICapstone2026}, wrapped all lines of \texttt{verify\_tb\_vol2.py} to $\le 76$ characters, and upgraded Appendix~\ref{app:python-repro} to $10/10$ deterministic checks.
+  \item \textbf{Strict Zenodo DOI Embargo \& OPSEC Certification (\nolinkurl{DIL-TB2-AUD-06}):} Verified pure 7-bit ASCII, LF-only encoding, $38/38$ 100\% label--reference bijection, $11/11$ citation bijection, balanced environments, $0$ OPSEC leaks, upstream Volume~I live Zenodo triplet integrity, and strict preservation of unminted status for Volume~II Software/Lean DOIs ahead of Reserved Preprint deposit \nolinkurl{10.5281/zenodo.24913121}.
+  \item \textbf{Final Pre-Deposit Solver Sync, Chronometric Rounding \& Typographic Polish (\nolinkurl{TB2-V15-SYN-01..03}):} Promoted rational $\Q\to\D$ coupling constants across the production solver kernel (restoring live 4-point $p = 5.9999$ scaling on $[0.005, 0.04]$ and documenting 2-term Karp--Markstein $5.85 \times 10^{-32}$ vs.\ 3-term $7.36 \times 10^{-33}$ reversibility), clarified the $\omega_{\mathrm{default}} = \min(25.0, \omega)$ interactive envelope after Eq.~\eqref{eq:adaptive_omega}, corrected Table~\ref{tab:pnt_chronometric_audit} row~5 to exact 3-significant-digit rounding ($3.17 \times 10^{-15}\;\mathrm{ns/d}$ and $4.84 \times 10^{-4}\times$), hardened \texttt{\textbackslash protect\textbackslash Q}/\texttt{\textbackslash protect\textbackslash D} and math legend notation in Figures~\ref{fig:midpoint_and_nyquist}--\ref{fig:bch_step_collapse}, and verified the exact published title of~\cite{FiniteDimV102026}.
+\end{enumerate}
+
+% ============================================================================
+\appendix
+\section[Standalone Pure-Python Reproduction Script (verify\_tb\_vol2.py)]{\raggedright Standalone Pure-Python Reproduction Script (\texttt{verify\_tb\_vol2.py})}
+\label{app:python-repro}
+% ============================================================================
+
+Every numerical identity, symbolic free-algebra BCH bracket coefficient, $\mathfrak{S}_3$ evaluation of $\Gamma_5$, $\D$ trigonometric rotation invariant, $1.5\mathrm{PN}+2\mathrm{PN}$ implicit midpoint flow, Yoshida-6 reversibility closure, off-diagonal Nyquist stability check, $O(\Delta t^4) \to O(\Delta t^6)$ permutation-defect recovery, unbroken five-point $\Q \to \D$ step-collapse scaling down to $9.09 \times 10^{-25}$ (plus the IEEE-754 $3\,\mathrm{fl}(0.01) \neq \mathrm{fl}(0.03)$ mismatch diagnostic), 50-step binary production benchmark, \texttt{Fraction.from\_float} EFT exactness, and PNT linear momentum / $^{87}\mathrm{Sr}$ chronometric redshift audit reproduces independently using zero third-party packages under standard Python~3 (\texttt{verify\_tb\_vol2.py}, $10/10$ deterministic checks, every source line $\le 76$ characters).
+
+\begin{lstlisting}[style=tribodykernel,language=Python,caption={Standalone pure-Python~3 verification script (\texttt{verify\_tb\_vol2.py}) executing 10/10 deterministic Volume~II checks including symbolic Eq.~\eqref{eq:c3_explicit}, all 6 permutations of $\Gamma_5$, unbroken 5-point $\Q\to\D$ step-collapse scaling, \texttt{Fraction}-exact EFT parity, and PNT bounds.},label={lst:python-repro}]
+#!/usr/bin/env python3
+"""TB-SPECIAL-VOL-II (v1.5-Quad-Ratified-Final) Pure-Python 10/10 Audit."""
+from fractions import Fraction
+from itertools import permutations
+import math
+
+TWO_27 = float((1 << 27) + 1)
+HALF_PI = (1.5707963267948966, 6.123233995736766e-17)
+
+
+def dd(x):
+    return (float(x), 0.0)
+
+
+def two_sum(a, b):
+    s = a + b
+    v = s - a
+    return s, (a - (s - v)) + (b - v)
+
+
+def quick_two_sum(a, b):
+    s = a + b
+    return s, b - (s - a)
+
+
+def two_prod(a, b):
+    p = a * b
+    ca = TWO_27 * a
+    ah = ca - (ca - a)
+    al = a - ah
+    cb = TWO_27 * b
+    bh = cb - (cb - b)
+    bl = b - bh
+    return p, ((ah * bh - p) + ah * bl + al * bh) + al * bl
+
+
+def dd_add(a, b):
+    s, e = two_sum(a[0], b[0])
+    return quick_two_sum(s, e + a[1] + b[1])
+
+
+def dd_sub(a, b):
+    return dd_add(a, (-b[0], -b[1]))
+
+
+def dd_mul(a, b):
+    p, e = two_prod(a[0], b[0])
+    return quick_two_sum(p, e + a[0] * b[1] + a[1] * b[0])
+
+
+def dd_div(a, b):
+    q1 = a[0] / b[0]
+    r = dd_sub(a, dd_mul((q1, 0.0), b))
+    q2 = r[0] / b[0]
+    r2 = dd_sub(r, dd_mul((q2, 0.0), b))
+    q3 = r2[0] / b[0]
+    return dd_add(quick_two_sum(q1, q2), (q3, 0.0))
+
+
+def dd_sqrt(a):
+    if a[0] <= 0.0:
+        return (0.0, 0.0)
+    x = (math.sqrt(a[0]), 0.0)
+    for _ in range(2):
+        x = dd_mul((0.5, 0.0), dd_add(x, dd_div(a, x)))
+    return x
+
+
+def dd_abs(a):
+    return abs(a[0] + a[1])
+
+
+def cbrt_dd(x):
+    y = (math.copysign(abs(x[0]) ** (1.0 / 3.0), x[0]), 0.0)
+    for _ in range(3):
+        y2 = dd_mul(y, y)
+        num = dd_add(dd_mul((2.0, 0.0), y), dd_div(x, y2))
+        y = dd_div(num, (3.0, 0.0))
+    return y
+
+
+def sin_cos_dd(theta):
+    k = round((theta[0] + theta[1]) / HALF_PI[0])
+    r = dd_sub(theta, dd_mul(HALF_PI, (float(k), 0.0)))
+    rp = (r[0] / 16.0, r[1] / 16.0)
+    r2 = dd_mul(rp, rp)
+    ssum, sterm = rp, rp
+    csum, cterm = (1.0, 0.0), (1.0, 0.0)
+    for n in range(1, 8):
+        cterm = dd_div(
+            dd_mul((-cterm[0], -cterm[1]), r2),
+            (float((2 * n - 1) * (2 * n)), 0.0),
+        )
+        csum = dd_add(csum, cterm)
+        sterm = dd_div(
+            dd_mul((-sterm[0], -sterm[1]), r2),
+            (float((2 * n) * (2 * n + 1)), 0.0),
+        )
+        ssum = dd_add(ssum, sterm)
+    s, c = ssum, csum
+    for _ in range(4):
+        ns = dd_mul((2.0, 0.0), dd_mul(s, c))
+        nc = dd_sub(dd_mul(c, c), dd_mul(s, s))
+        s, c = ns, nc
+    nrm = dd_sqrt(dd_add(dd_mul(s, s), dd_mul(c, c)))
+    s, c = dd_div(s, nrm), dd_div(c, nrm)
+    q = ((k % 4) + 4) % 4
+    if q == 0:
+        return s, c
+    if q == 1:
+        return c, (-s[0], -s[1])
+    if q == 2:
+        return (-s[0], -s[1]), (-c[0], -c[1])
+    return (-c[0], -c[1]), s
+
+
+def vadd(a, b):
+    return [dd_add(a[i], b[i]) for i in range(3)]
+
+
+def vsub(a, b):
+    return [dd_sub(a[i], b[i]) for i in range(3)]
+
+
+def vscale(a, s):
+    return [dd_mul(a[i], s) for i in range(3)]
+
+
+def vdot(a, b):
+    res = (0.0, 0.0)
+    for i in range(3):
+        res = dd_add(res, dd_mul(a[i], b[i]))
+    return res
+
+
+def vcross(a, b):
+    return [
+        dd_sub(dd_mul(a[1], b[2]), dd_mul(a[2], b[1])),
+        dd_sub(dd_mul(a[2], b[0]), dd_mul(a[0], b[2])),
+        dd_sub(dd_mul(a[0], b[1]), dd_mul(a[1], b[0])),
+    ]
+
+
+# [1] Yoshida-4 (DD_CBRT2) & Yoshida-6 Solution A D106 power sums
+c2 = cbrt_dd((2.0, 0.0))
+w1_4 = dd_div((1.0, 0.0), dd_sub((2.0, 0.0), c2))
+w0_4 = dd_sub((1.0, 0.0), dd_mul((2.0, 0.0), w1_4))
+s3_y4 = dd_add(
+    dd_mul((2.0, 0.0), dd_mul(w1_4, dd_mul(w1_4, w1_4))),
+    dd_mul(w0_4, dd_mul(w0_4, w0_4)),
+)
+assert dd_abs(s3_y4) < 1e-31
+w1 = (0.7845136104775573, -3.5563524748377886e-17)
+w2 = (0.23557321335935813, 3.570263965698029e-18)
+w3 = (-1.177679984178871, -2.0335583675283312e-17)
+w0 = dd_sub((1.0, 0.0), dd_mul((2.0, 0.0), dd_add(dd_add(w1, w2), w3)))
+ws_can = [w1, w2, w3, w0, w3, w2, w1]
+ws_perm = [w3, w2, w1, w0, w1, w2, w3]
+s1, s3, s5 = (0.0, 0.0), (0.0, 0.0), (0.0, 0.0)
+for w in ws_can:
+    w2p = dd_mul(w, w)
+    w3p = dd_mul(w2p, w)
+    w5p = dd_mul(w3p, w2p)
+    s1, s3, s5 = dd_add(s1, w), dd_add(s3, w3p), dd_add(s5, w5p)
+e1, e3, e5 = dd_abs(dd_sub(s1, (1.0, 0.0))), dd_abs(s3), dd_abs(s5)
+assert e1 < 1e-31 and e3 < 5e-32 and e5 < 1e-31
+print(f"[1/10 PASS] SolA Sums: S1_err={e1:.2e}, S3={e3:.2e}, S5={e5:.2e}")
+
+
+# [2] Symbolic free-algebra proof of Eq. (3.3) & all 6 permutations
+def _pmul(P, Q):
+    res = {}
+    for a, ca in P.items():
+        for b, cb in Q.items():
+            res[a + b] = res.get(a + b, Fraction(0)) + ca * cb
+    return {k: v for k, v in res.items() if v != 0}
+
+
+def _padd(*Ps):
+    res = {}
+    for P in Ps:
+        for k, v in P.items():
+            res[k] = res.get(k, Fraction(0)) + v
+    return {k: v for k, v in res.items() if v != 0}
+
+
+def _pscale(s, P):
+    return {} if s == 0 else {k: s * v for k, v in P.items()}
+
+
+def _comm(X, Y):
+    return _padd(_pmul(X, Y), _pscale(Fraction(-1), _pmul(Y, X)))
+
+
+def _texp(X, deg=3):
+    res = {"": Fraction(1)}
+    pw = {"": Fraction(1)}
+    for k in range(1, deg + 1):
+        pw = {w: c for w, c in _pmul(pw, X).items() if len(w) <= deg}
+        res = _padd(res, _pscale(Fraction(1, math.factorial(k)), pw))
+    return res
+
+
+def _tlog(E, deg=3):
+    U = {w: c for w, c in E.items() if w != ""}
+    res, pw = {}, U
+    for k in range(1, deg + 1):
+        coeff = Fraction(1 if k % 2 == 1 else -1, k)
+        res = _padd(res, _pscale(coeff, pw))
+        pw = {w: c for w, c in _pmul(pw, U).items() if len(w) <= deg}
+    return res
+
+
+A_s = {"A": Fraction(1)}
+B_s = {"B": Fraction(1)}
+C_s = {"C": Fraction(1)}
+EA = _texp(_pscale(Fraction(1, 2), A_s))
+EB = _texp(_pscale(Fraction(1, 2), B_s))
+EC = _texp(C_s)
+S_sym = EA
+for fac in (EB, EC, EB, EA):
+    S_sym = {w: c for w, c in _pmul(S_sym, fac).items() if len(w) <= 3}
+c3_exact = {w: c for w, c in _tlog(S_sym).items() if len(w) == 3}
+BC_s = _padd(B_s, C_s)
+t1 = _padd(
+    _comm(A_s, _comm(A_s, BC_s)),
+    _comm(B_s, _comm(B_s, C_s)),
+)
+t2 = _padd(
+    _comm(BC_s, _comm(BC_s, A_s)),
+    _comm(C_s, _comm(C_s, B_s)),
+)
+c3_eq33 = _padd(_pscale(Fraction(-1, 24), t1), _pscale(Fraction(1, 12), t2))
+assert _padd(c3_exact, _pscale(Fraction(-1), c3_eq33)) == {}
+
+
+def gamma5_dd(wa, wb, wc):
+    ws = [wa, wb, wc]
+    acc = (0.0, 0.0)
+    for k in range(3):
+        U, V = w0, dd_mul(w0, dd_mul(w0, w0))
+        for m in range(k + 1, 3):
+            U = dd_add(U, dd_mul((2.0, 0.0), ws[m]))
+            w3m = dd_mul(ws[m], dd_mul(ws[m], ws[m]))
+            V = dd_add(V, dd_mul((2.0, 0.0), w3m))
+        wk = ws[k]
+        wk3 = dd_mul(wk, dd_mul(wk, wk))
+        diff_w = dd_sub(dd_mul(wk, V), dd_mul(wk3, U))
+        acc = dd_add(acc, dd_mul(dd_add(U, wk), diff_w))
+    return dd_div(acc, (-6.0, 0.0))
+
+
+g5_vals = [
+    gamma5_dd(*p)[0] + gamma5_dd(*p)[1]
+    for p in permutations([w1, w2, w3])
+]
+assert abs(g5_vals[0]) < 1e-31
+assert all(abs(v) > 1e-3 for v in g5_vals[1:])
+g5_txt = ", ".join(f"{v:+.5f}" for v in g5_vals)
+print(f"[2/10 PASS] Symbolic Eq.(3.3)=0; Gamma5(S3)=[{g5_txt}]")
+
+
+# [3] sinCosDD omega-coupling rotation unitarity & transverse norm
+dq0 = [dd(0.012), dd(-0.008), dd(0.005)]
+dp0 = [dd(-0.004), dd(0.019), dd(-0.007)]
+n0 = dd_add(vdot(dq0, dq0), vdot(dp0, dp0))
+sn, cs = sin_cos_dd(dd_mul((2.0, 0.0), dd(0.73)))
+dq1 = vadd(vscale(dq0, cs), vscale(dp0, sn))
+dp1 = vsub(vscale(dp0, cs), vscale(dq0, sn))
+n1 = dd_add(vdot(dq1, dq1), vdot(dp1, dp1))
+unit_err = dd_abs(dd_sub(dd_add(dd_mul(sn, sn), dd_mul(cs, cs)), dd(1)))
+rot_err = dd_abs(dd_sub(n1, n0))
+assert unit_err < 1e-31 and rot_err < 1e-32
+print(f"[3/10 PASS] sinCosDD: unit={unit_err:.2e}, norm={rot_err:.2e}")
+
+
+# Exact rational 1.5PN+2PN Binary Hamiltonian, Midpoint, & Tao Step
+S_vecs = [[dd(0.15), dd(0.05), dd(0.85)], [dd(-0.1), dd(0.08), dd(0.75)]]
+K_fac = dd_div((7.0, 0.0), (80.0, 0.0))
+C03 = dd_div((3.0, 0.0), (100.0, 0.0))
+C01 = dd_div((1.0, 0.0), (100.0, 0.0))
+K_vec = [
+    dd_mul(K_fac, dd_add(S_vecs[0][k], S_vecs[1][k])) for k in range(3)
+]
+
+
+def derivs(q, y):
+    r = vsub(q[0], q[1])
+    rm = dd_sqrt(vdot(r, r))
+    ir = dd_div((1.0, 0.0), rm)
+    ir2 = dd_mul(ir, ir)
+    ir3 = dd_mul(ir2, ir)
+    ir5 = dd_mul(ir3, ir2)
+    vrel = vsub(y[0], y[1])
+    kr3 = vscale(vcross(K_vec, r), ir3)
+    dq0_v = vadd(y[0], kr3)
+    dq1_v = vsub(y[1], kr3)
+    kdot = vdot(K_vec, vcross(r, vrel))
+    fnewt = vscale(r, (-ir3[0], -ir3[1]))
+    fso = vadd(
+        vscale(vcross(vrel, K_vec), (-ir3[0], -ir3[1])),
+        vscale(r, dd_mul((3.0, 0.0), dd_mul(kdot, ir5))),
+    )
+    s1r, s2r = vdot(S_vecs[0], r), vdot(S_vecs[1], r)
+    s12 = vdot(S_vecs[0], S_vecs[1])
+    t5 = dd_sub(dd_mul((5.0, 0.0), dd_mul(dd_mul(s1r, s2r), ir2)), s12)
+    rcoeff = dd_mul(C03, dd_mul(t5, ir5))
+    cterm = vscale(
+        vadd(vscale(S_vecs[0], s2r), vscale(S_vecs[1], s1r)),
+        dd_mul((-C03[0], -C03[1]), ir5),
+    )
+    f0 = vadd(fnewt, vadd(fso, vadd(vscale(r, rcoeff), cterm)))
+    return [dq0_v, dq1_v], [f0, vscale(f0, (-1.0, 0.0))]
+
+
+def phys_energy(q, p):
+    r = vsub(q[0], q[1])
+    rm = dd_sqrt(vdot(r, r))
+    ir = dd_div((1.0, 0.0), rm)
+    ir3 = dd_mul(ir, dd_mul(ir, ir))
+    kin = dd_mul((0.5, 0.0), dd_add(vdot(p[0], p[0]), vdot(p[1], p[1])))
+    pot = (-ir[0], -ir[1])
+    vrel = vsub(p[0], p[1])
+    hso = dd_mul(ir3, vdot(K_vec, vcross(r, vrel)))
+    nv = vscale(r, ir)
+    s1n = vdot(S_vecs[0], nv)
+    s2n = vdot(S_vecs[1], nv)
+    dip = dd_sub(
+        dd_mul((3.0, 0.0), dd_mul(s1n, s2n)),
+        vdot(S_vecs[0], S_vecs[1]),
+    )
+    hss = dd_mul(C01, dd_mul(ir3, dip))
+    return dd_add(dd_add(kin, pot), dd_add(hso, hss))
+
+
+def midpoint_pair(a0, b0, h, miters=12):
+    hh = dd_mul((0.5, 0.0), h)
+    am, bm = [row[:] for row in a0], [row[:] for row in b0]
+    da, db = derivs(am, bm)
+    for _ in range(miters):
+        am = [vadd(a0[i], vscale(da[i], hh)) for i in range(2)]
+        bm = [vadd(b0[i], vscale(db[i], hh)) for i in range(2)]
+        da, db = derivs(am, bm)
+    return (
+        [vadd(a0[i], vscale(da[i], h)) for i in range(2)],
+        [vadd(b0[i], vscale(db[i], h)) for i in range(2)],
+    )
+
+
+def strang2(q, p, x, y, h, om, miters=12):
+    h2 = dd_mul((0.5, 0.0), h)
+    q, y = midpoint_pair(q, y, h2, miters)
+    x, p = midpoint_pair(x, p, h2, miters)
+    sn, cs = sin_cos_dd(dd_mul((2.0, 0.0), dd_mul(om, h)))
+    for i in range(2):
+        dq, dp = vsub(q[i], x[i]), vsub(p[i], y[i])
+        rdq = vadd(vscale(dq, cs), vscale(dp, sn))
+        rdp = vsub(vscale(dp, cs), vscale(dq, sn))
+        cq = vscale(vadd(q[i], x[i]), (0.5, 0.0))
+        cp = vscale(vadd(p[i], y[i]), (0.5, 0.0))
+        hrq, hrp = vscale(rdq, (0.5, 0.0)), vscale(rdp, (0.5, 0.0))
+        q[i], x[i] = vadd(cq, hrq), vsub(cq, hrq)
+        p[i], y[i] = vadd(cp, hrp), vsub(cp, hrp)
+    x, p = midpoint_pair(x, p, h2, miters)
+    q, y = midpoint_pair(q, y, h2, miters)
+    return q, p, x, y
+
+
+def init_bin():
+    q0 = [[dd(-1.5), dd(0.0), dd(0.0)], [dd(1.5), dd(0.0), dd(0.0)]]
+    p0 = [[dd(0.0), dd(-0.35), dd(0.0)], [dd(0.0), dd(0.35), dd(0.0)]]
+    return q0, p0
+
+
+def run_scheme(
+    ws, dt_v, horizon=0.16, om_v=10.0, eps_x=0.0, nsub=1, mit=12
+):
+    q0, p0 = init_bin()
+    q = [r[:] for r in q0]
+    p = [r[:] for r in p0]
+    x = [r[:] for r in q0]
+    y = [r[:] for r in p0]
+    if eps_x != 0.0:
+        x[0] = vadd(x[0], [dd(eps_x), (0.0, 0.0), (0.0, 0.0)])
+    om = dd(om_v)
+    h0 = phys_energy(q0, p0)
+    tr0 = (0.0, 0.0)
+    for i in range(2):
+        dq, dp = vsub(q[i], x[i]), vsub(p[i], y[i])
+        tr0 = dd_add(tr0, dd_add(vdot(dq, dq), vdot(dp, dp)))
+    hx0 = dd_add(
+        dd_add(phys_energy(q, y), phys_energy(x, p)),
+        dd_mul(dd_mul((0.5, 0.0), om), tr0),
+    )
+    max_d, max_hx, max_m = 0.0, 0.0, 0.0
+    hsub = dd_div(dd(dt_v), dd(float(nsub)))
+    for _ in range(round(horizon / dt_v)):
+        for _ in range(nsub):
+            for w in ws:
+                q, p, x, y = strang2(q, p, x, y, dd_mul(hsub, w), om, mit)
+        hc = phys_energy(q, p)
+        max_d = max(max_d, dd_abs(dd_div(dd_sub(hc, h0), h0)))
+        tr = (0.0, 0.0)
+        for i in range(2):
+            dq, dp = vsub(q[i], x[i]), vsub(p[i], y[i])
+            tr = dd_add(tr, dd_add(vdot(dq, dq), vdot(dp, dp)))
+            nd2 = dd_abs(vdot(dq, dq)) + dd_abs(vdot(dp, dp))
+            max_m = max(max_m, math.sqrt(nd2))
+        hx = dd_add(
+            dd_add(phys_energy(q, y), phys_energy(x, p)),
+            dd_mul(dd_mul((0.5, 0.0), om), tr),
+        )
+        max_hx = max(max_hx, dd_abs(dd_div(dd_sub(hx, hx0), hx0)))
+    return max_d, max_hx, max_m
+
+
+# [4] Yoshida-6 exact rational time-reversibility
+q0, p0 = init_bin()
+q, p = [r[:] for r in q0], [r[:] for r in p0]
+x, y = [r[:] for r in q0], [r[:] for r in p0]
+for w in ws_can:
+    q, p, x, y = strang2(q, p, x, y, dd_mul(dd(0.04), w), dd(10.0))
+for w in ws_can:
+    q, p, x, y = strang2(q, p, x, y, dd_mul(dd(-0.04), w), dd(10.0))
+dq_rev = vsub(q[0], q0[0])
+rev_err = math.sqrt(dd_abs(vdot(dq_rev, dq_rev)))
+assert rev_err < 1e-31
+print(f"[4/10 PASS] Tao Y6 Reversibility (dt=0.04): err={rev_err:.2e}")
+
+# [5] Off-diagonal Nyquist resonance in extended Hamiltonian
+_, hx_low, _ = run_scheme([w1_4, w0_4, w1_4], 0.02, 0.20, 4.0, 1e-4)
+_, hx_nyq, _ = run_scheme([w1_4, w0_4, w1_4], 0.02, 0.20, 75.0, 1e-4)
+assert hx_nyq > 10.0 * hx_low
+print(
+    f"[5/10 PASS] Nyquist Hbar: wdt=0.08 -> {hx_low:.2e}, "
+    f"1.50 -> {hx_nyq:.2e}"
+)
+
+# [6] Strang-2 & Yoshida-4 asymptotic step-collapse slopes
+s2_04 = run_scheme([(1.0, 0.0)], 0.04)[0]
+s2_02 = run_scheme([(1.0, 0.0)], 0.02)[0]
+p_s2 = math.log2(s2_04 / s2_02)
+y4_04 = run_scheme([w1_4, w0_4, w1_4], 0.04)[0]
+y4_02 = run_scheme([w1_4, w0_4, w1_4], 0.02)[0]
+p_y4 = math.log2(y4_04 / y4_02)
+assert 1.99 < p_s2 < 2.01 and 3.99 < p_y4 < 4.01
+print(f"[6/10 PASS] Slopes [0.02->0.04]: p_S2={p_s2:.4f}, p_Y4={p_y4:.4f}")
+
+# [7] Y6 canonical vs permuted defect & unbroken dt=0.005 Q->D106
+d_c005, _, _ = run_scheme(ws_can, 0.005)
+d_c01, _, _ = run_scheme(ws_can, 0.01)
+d_c02, _, m_c02 = run_scheme(ws_can, 0.02)
+d_c04, _, _ = run_scheme(ws_can, 0.04)
+d_p02, _, _ = run_scheme(ws_perm, 0.02)
+d_p04, _, _ = run_scheme(ws_perm, 0.04)
+slope_can = math.log2(d_c04 / d_c02)
+slope_can_lo = math.log2(d_c01 / d_c005)
+slope_perm = math.log2(d_p04 / d_p02)
+gain_dec = math.log10(d_p02 / d_c02)
+assert slope_can > 5.99 and slope_can_lo > 5.99
+assert 3.99 < slope_perm < 4.01 and gain_dec > 7.0 and m_c02 == 0.0
+assert d_c005 < 1.0e-24
+print(
+    f"[7/10 PASS] Y6 Collapse: dt=0.02 {d_c02:.2e} (p={slope_can:.2f}), "
+    f"dt=0.005 {d_c005:.2e} (p={slope_can_lo:.2f}), +{gain_dec:.2f} dec"
+)
+
+
+# [8] 50-step binary production Float64 explicit Tao Y4 vs D106 midpoint Y4
+K_f = [
+    0.0875 * (a + b)
+    for a, b in zip([0.15, 0.05, 0.85], [-0.1, 0.08, 0.75])
+]
+S_f = [[0.15, 0.05, 0.85], [-0.1, 0.08, 0.75]]
+
+
+def _tao_f64_50step(nsub):
+    q = [[-1.5, 0.0, 0.0], [1.5, 0.0, 0.0]]
+    p = [[0.0, -0.35, 0.0], [0.0, 0.35, 0.0]]
+    x, y = [r[:] for r in q], [r[:] for r in p]
+    om = 1.89999 / 0.02
+    w1f = 1.0 / (2.0 - 2.0 ** (1.0 / 3.0))
+    w0f = 1.0 - 2.0 * w1f
+    hsub = 0.02 / nsub
+
+    def _en(qs, ps):
+        r = [qs[0][i] - qs[1][i] for i in range(3)]
+        rm = math.sqrt(sum(v * v for v in r))
+        ir, ir3 = 1.0 / rm, 1.0 / (rm ** 3)
+        kin = 0.5 * sum(ps[b][i] ** 2 for b in range(2) for i in range(3))
+        vr = [ps[0][i] - ps[1][i] for i in range(3)]
+        cr = [
+            r[1] * vr[2] - r[2] * vr[1],
+            r[2] * vr[0] - r[0] * vr[2],
+            r[0] * vr[1] - r[1] * vr[0],
+        ]
+        hso = ir3 * sum(K_f[i] * cr[i] for i in range(3))
+        nv = [r[i] * ir for i in range(3)]
+        s1n = sum(S_f[0][i] * nv[i] for i in range(3))
+        s2n = sum(S_f[1][i] * nv[i] for i in range(3))
+        s12 = sum(S_f[0][i] * S_f[1][i] for i in range(3))
+        return kin - ir + hso + 0.01 * ir3 * (3.0 * s1n * s2n - s12)
+
+    def _dv(qs, ys):
+        r = [qs[0][i] - qs[1][i] for i in range(3)]
+        r2 = sum(v * v for v in r)
+        rm = math.sqrt(r2)
+        ir, ir2 = 1.0 / rm, 1.0 / r2
+        ir3, ir5 = ir2 * ir, ir2 * ir2 * ir
+        vr = [ys[0][i] - ys[1][i] for i in range(3)]
+        kr3 = [
+            (K_f[1] * r[2] - K_f[2] * r[1]) * ir3,
+            (K_f[2] * r[0] - K_f[0] * r[2]) * ir3,
+            (K_f[0] * r[1] - K_f[1] * r[0]) * ir3,
+        ]
+        cr = [
+            r[1] * vr[2] - r[2] * vr[1],
+            r[2] * vr[0] - r[0] * vr[2],
+            r[0] * vr[1] - r[1] * vr[0],
+        ]
+        kd = sum(K_f[i] * cr[i] for i in range(3))
+        cvk = [
+            vr[1] * K_f[2] - vr[2] * K_f[1],
+            vr[2] * K_f[0] - vr[0] * K_f[2],
+            vr[0] * K_f[1] - vr[1] * K_f[0],
+        ]
+        s1r = sum(S_f[0][i] * r[i] for i in range(3))
+        s2r = sum(S_f[1][i] * r[i] for i in range(3))
+        s12 = sum(S_f[0][i] * S_f[1][i] for i in range(3))
+        rc = 0.03 * (5.0 * s1r * s2r * ir2 - s12) * ir5
+        f0 = [
+            -r[i] * ir3 - cvk[i] * ir3 + 3.0 * kd * ir5 * r[i]
+            + rc * r[i] - 0.03 * ir5 * (S_f[0][i] * s2r + S_f[1][i] * s1r)
+            for i in range(3)
+        ]
+        dq = [
+            [ys[0][i] + kr3[i] for i in range(3)],
+            [ys[1][i] - kr3[i] for i in range(3)],
+        ]
+        return dq, [f0, [-v for v in f0]]
+
+    h0, md = _en(q, p), 0.0
+    for _ in range(50):
+        for _ in range(nsub):
+            for w in (w1f, w0f, w1f):
+                h, h2 = hsub * w, 0.5 * hsub * w
+                dq, dp = _dv(q, y)
+                for b in range(2):
+                    for i in range(3):
+                        q[b][i] += h2 * dq[b][i]
+                        y[b][i] += h2 * dp[b][i]
+                dq, dp = _dv(x, p)
+                for b in range(2):
+                    for i in range(3):
+                        x[b][i] += h2 * dq[b][i]
+                        p[b][i] += h2 * dp[b][i]
+                sn, cs = math.sin(2.0 * om * h), math.cos(2.0 * om * h)
+                for b in range(2):
+                    for i in range(3):
+                        dvq = q[b][i] - x[b][i]
+                        dvp = p[b][i] - y[b][i]
+                        rq = cs * dvq + sn * dvp
+                        rp = cs * dvp - sn * dvq
+                        cq = 0.5 * (q[b][i] + x[b][i])
+                        cp = 0.5 * (p[b][i] + y[b][i])
+                        q[b][i], x[b][i] = cq + 0.5 * rq, cq - 0.5 * rq
+                        p[b][i], y[b][i] = cp + 0.5 * rp, cp - 0.5 * rp
+                dq, dp = _dv(x, p)
+                for b in range(2):
+                    for i in range(3):
+                        x[b][i] += h2 * dq[b][i]
+                        p[b][i] += h2 * dp[b][i]
+                dq, dp = _dv(q, y)
+                for b in range(2):
+                    for i in range(3):
+                        q[b][i] += h2 * dq[b][i]
+                        y[b][i] += h2 * dp[b][i]
+        md = max(md, abs(_en(q, p) - h0) / abs(h0))
+    return md
+
+
+y4_w = [w1_4, w0_4, w1_4]
+d_dd, _, m_dd = run_scheme(y4_w, 0.02, 1.0, 1.89999 / 0.02, 0.0, 24, 4)
+d_f24, d_f1 = _tao_f64_50step(24), _tao_f64_50step(1)
+g_sub, g_raw = math.log10(d_f24 / d_dd), math.log10(d_f1 / d_dd)
+assert d_dd < 1e-17 and m_dd == 0.0 and g_sub > 14.0 and g_raw > 15.0
+print(
+    f"[8/10 PASS] 50-Step Prod: D106={d_dd:.2e}, "
+    f"F64(24)=+{g_sub:.2f} dec, F64(1)=+{g_raw:.2f} dec"
+)
+
+# [9] PNT Audit: Linear Momentum P & BCRS / 87Sr Clock Redshift Margin
+q0, p0 = init_bin()
+q, p = [r[:] for r in q0], [r[:] for r in p0]
+x, y = [r[:] for r in q0], [r[:] for r in p0]
+P0 = vadd(p0[0], p0[1])
+max_dP = 0.0
+for _ in range(50):
+    for w in ws_can:
+        q, p, x, y = strang2(q, p, x, y, dd_mul(dd(0.02), w), dd(10.0), 12)
+    dPv = vsub(vadd(p[0], p[1]), P0)
+    max_dP = max(max_dP, math.sqrt(dd_abs(vdot(dPv, dPv))))
+
+c_ms = 299792458.0
+phi_sun_1au = 1.32712440018e20 / (1.495978707e11 * c_ms * c_ms)
+sr87 = 3.842e-19
+b1au, bstr = phi_sun_1au * d_c02, 0.05 * d_c02
+bstr_p = 0.05 * d_p02
+assert max_dP < 1e-32 and bstr < sr87 * 1e-3 and bstr_p > 1e3 * sr87
+print(
+    f"[9/10 PASS] PNT: |dP|={max_dP:.2e}, 1AU={b1au:.2e}, "
+    f"Strong={bstr:.2e} (<1e-3 x 87Sr) vs Perm={bstr_p:.2e}"
+)
+
+# [10] Dilaton Studio Audit: Fraction-exact EFT & fl(0.03) mismatch proof
+for a_v, b_v in [(HALF_PI[0], HALF_PI[1]), (w1[0], w3[0]), (1e16, 1e-16)]:
+    sv, ev = two_sum(a_v, b_v)
+    pv, ep = two_prod(a_v, b_v)
+    assert Fraction(a_v) + Fraction(b_v) == Fraction(sv) + Fraction(ev)
+    assert Fraction(a_v) * Fraction(b_v) == Fraction(pv) + Fraction(ep)
+mismatch = 3 * Fraction.from_float(0.01) - Fraction.from_float(0.03)
+assert abs(float(mismatch) - 1.734723475976807e-18) < 1e-32
+print(
+    f"[10/10 PASS] Dilaton EFT exact=0; 3*fl(0.01)-fl(0.03)="
+    f"{float(mismatch):.4e}; Q->D106 Y6(0.005)={d_c005:.2e}"
+)
+print("TB VOL II v1.5-QUAD-RATIFIED-FINAL VERIFICATION SCRIPT: 10/10 PASS")
+\end{lstlisting}
+
+\begin{thebibliography}{11}
+\raggedright
+\bibitem{Dekker1971}
+T.~J. Dekker, ``A floating-point technique for extending the available precision,'' \emph{Numer.\ Math.}, vol.~18, pp.~224--242, 1971.
+\bibitem{Shewchuk1997}
+J.~R. Shewchuk, ``Adaptive precision floating-point arithmetic and fast robust geometric predicates,'' \emph{Discrete Comput.\ Geom.}, vol.~18, pp.~305--363, 1997.
+\bibitem{Strang1968}
+G.~Strang, ``On the construction and comparison of difference schemes,'' \emph{SIAM J.\ Numer.\ Anal.}, vol.~5, pp.~506--517, 1968.
+\bibitem{Yoshida1990}
+H.~Yoshida, ``Construction of higher order symplectic integrators,'' \emph{Phys.\ Lett.\ A}, vol.~150, pp.~262--268, 1990.
+\bibitem{McLachlan1995}
+R.~I. McLachlan, ``On the numerical integration of ordinary differential equations by symmetric composition methods,'' \emph{SIAM J.\ Sci.\ Comput.}, vol.~16, pp.~151--168, 1995.
+\bibitem{HairerLubichWanner2006}
+E.~Hairer, C.~Lubich, and G.~Wanner, \emph{Geometric Numerical Integration}, 2nd~ed., Springer, 2006.
+\bibitem{Tao2016}
+M.~Tao, ``Explicit symplectic approximation of nonseparable Hamiltonians: Algorithm and long time performance,'' \emph{Phys.\ Rev.\ E}, vol.~94, art.~043303, 2016.
+\bibitem{RelativisticThreeBody2026}
+A.~A. A.~Ghulam-e-Shah-e-Unmani and {Aghora Abraham Global LLC}, ``The General Relativistic Three-Body Problem: Projective Canonical Regularization on $\mathcal{M}_{\mathrm{BF}}^{14}$ and 4PN/5.0PN Hereditary Memory Dilations in 106-Bit Double-Double Precision,'' Zenodo DOI \nolinkurl{10.5281/zenodo.23727729}, SW DOI \nolinkurl{10.5281/zenodo.23760926}, 2026.
+\bibitem{FiniteDimV102026}
+A.~A. A.~Ghulam-e-Shah-e-Unmani, ``Finite-Dimensional Modular Theory, Minimal Contact--Stinespring Dilations, Non-Commutative Kubo--Mori--Bogoliubov Geometry, and Empirical Reality Bridges for Holographic State Reconstruction,'' Zenodo DOI \nolinkurl{10.5281/zenodo.23237005}, SW DOI \nolinkurl{10.5281/zenodo.23255435}, 2026.
+\bibitem{QDVolVIICapstone2026}
+A.~A. A.~Ghulam-e-Shah-e-Unmani, ``Quantum Dilaton Grand Capstone: Unitary Information Recovery, Double-Double Backreaction, and the Topological Hodge--de Rham Bridge (\texttt{QD-SPECIAL-VOL-VII}, \texttt{v1.6-Quad-Ratified-Final}),'' Zenodo Preprint DOI \nolinkurl{10.5281/zenodo.24857493}, Companion Software DOI \nolinkurl{10.5281/zenodo.24882514}, and Lean~4.36.0 Archive DOI \nolinkurl{10.5281/zenodo.24883898}, 2026.
+\bibitem{TBVolI2026}
+A.~A. A.~Ghulam-e-Shah-e-Unmani, ``Unclamped 106-Bit Multi-Body Regularization and Dirac Constraint Preservation (\texttt{TB-SPECIAL-VOL-I}, \texttt{v1.8-Quad-Ratified-Final}),'' Zenodo Preprint DOI \nolinkurl{10.5281/zenodo.24883017} (LIVE), Companion Software DOI \nolinkurl{10.5281/zenodo.24912920} (LIVE), and Mathlib-free Lean~4.36.0 / Lake~5.0 Formal Verification Archive DOI \nolinkurl{10.5281/zenodo.24915900} (LIVE, $40/40$ \texttt{KERNEL\_ONLY} in Unified Foundry $602/602$), 2026.
+\end{thebibliography}
+
+\section*{Archival Metadata and Release Status}
+\begin{flushleft}
+\small
+\texttt{Document Reference Code: TB-SPECIAL-VOL-II-EXTENDED-BCH-SHADOW-SCALING-2026 (v1.5-Quad-Ratified-Final)}\\[0.4ex]
+\texttt{Reserved Preprint DOI: 10.5281/zenodo.24913121}\\[0.4ex]
+\texttt{Companion Software DOI: [Pending Post-Preprint Archive Release] (Strictly Unminted)}\\[0.4ex]
+\texttt{Lean 4.36.0 Archive DOI: [Pending Post-Software Formalization] (Strictly Unminted)}\\[0.4ex]
+\texttt{Upstream Live Foundation: TB-SPECIAL-VOL-I 3/3 LIVE Triplet (Preprint 24883017 | SW 24912920 | Lean 24915900, 40/40 KERNEL\_ONLY; Unified Foundry 602/602 across 16 Archives)}\\[0.4ex]
+\texttt{Series Coverage: TriBody Celestial Mechanics Special Series --- Volume II (Downstream Vols. III-IV Staged v0.1-PreDraft with ZERO DOIs)}\\[0.4ex]
+\texttt{Nath Darsana Findings Closed: TB2-AUD-01..09 (Eq. 3.3 Exact, S3 Gamma5 All-6 Permutations, Nyquist Refinement, Banach \& Finite-m, 50-Step Binary Parity, Lean Scope)}\\[0.4ex]
+\texttt{PNT Audit Findings Closed: PNT-AUD-01..04 (LaTeX/ASCII/OPSEC Cleanup, SI Darboux Equivalence, BCRS/87Sr Clock Margin, Momentum Parity)}\\[0.4ex]
+\texttt{Dilaton Studio Audit Findings Closed: DIL-TB2-AUD-01..06, DIL-FIX-01..03 \& TB2-V15-SYN-01..03 (3*fl(0.01)!=fl(0.03) Floor Fix to p=5.9996 / Live p=5.9999 / 9.09e-25, 2-Term 5.85e-32 vs. 3-Term 7.36e-33 Rev., Free-Algebra Gamma5 \& 80-Digit SolA, N=3 Unequal-Mass dP=0, Fraction EFT, Table 6.3 4.84e-4 Rounding, <=76-Col 10/10 Script, Protected Legends)}\\[0.4ex]
+\texttt{Pending Lean 4.36.0 Target Contracts (TriBodyVol2): tao\_extended\_midpoint\_reversibility | bch\_substep\_commutator\_decay | manifold\_projection\_parity\_contract}\\[0.4ex]
+\texttt{Verification Gates: 8/8 PASS (IVV-TB2-01..06 + IVV-PNT-TB2-01..02) | 10/10 Appendix A Python Verification Checks PASS}\\[0.4ex]
+\texttt{Verified Engine Anchors: 106-Bit Extended Symplectic Splitting | Implicit Midpoint 1.5PN+2PN | sinCosDD Omega-Flow | Yoshida-6 Solution A BCH Pipeline | Q->D106 Coupling Promotion | BCRS/87Sr Chronometry}\\[0.4ex]
+\texttt{Clearance Seals: SEAL\_DILATON\_STUDIO\_2026\_TB\_SPECIAL\_VOL2\_CLEARED | SEAL\_TRIBODY\_WORKSTATION\_2026\_TB\_SPECIAL\_VOL2\_FINALIZED | SEAL\_NATH\_DARSANA\_2026\_TB\_SPECIAL\_VOL2\_CLEARED | SEAL\_PNT\_LEAD\_DIR\_2026\_TB\_SPECIAL\_VOL2\_CLEARED}\\[0.4ex]
+\texttt{Release Status: [4/4 Quad-Ratified Final -- Cleared by Dilaton Studio Core for Immediate Zenodo Preprint Deposit (10.5281/zenodo.24913121)]}
+\normalsize
+\end{flushleft}
+
+\end{document}
